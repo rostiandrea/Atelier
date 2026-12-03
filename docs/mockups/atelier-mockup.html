@@ -1,0 +1,708 @@
+<title>Atelier Mockup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed: a premium French pastry book that became software
+   IDEA   the page of a professional pastry book: margins, hanging quantities, layer sections
+   PICTURE illustrated "photographs" of desserts + the live layer cross-section drawn from data
+   COLOUR ivory ground, ink, bordeaux as the only action colour, champagne/gold for ornament
+   TYPE   A: Bodoni Moda + Newsreader + Inter · B: Fraunces + Source Serif 4 + Instrument Sans
+   LAYOUT laptop: editorial asymmetric bands; phone: single column, controls in a slim sticky bar */
+:root{color-scheme:light dark;
+--paper:light-dark(#FBF8F2,#1d1814);--bg:light-dark(#F6F0E4,#16120F);--cream:light-dark(#EDE3D1,#241d18);
+--sand:light-dark(#DCCFB8,#3a3029);--champ:light-dark(#CDB48A,#D9C29A);--gold:light-dark(#A88A4F,#C9AE73);
+--goldt:light-dark(#7D6230,#D9C29A);--ink:light-dark(#241E1A,#F1E9DC);--t7:light-dark(#5A5148,#C9BCAB);
+--t6:light-dark(#6B6155,#B5A898);--bord:light-dark(#7A2335,#D08A98);--bord2:light-dark(#5E1A29,#E2A3AF);
+--plum:light-dark(#4B2C40,#C9A2BB);--sage:light-dark(#4F6349,#9DB394);--ochre:light-dark(#8A5E16,#D9A85A);
+--rust:light-dark(#9A3324,#E58C7A);--on:light-dark(#FBF8F2,#16120F);
+--fd:'Bodoni Moda',Didot,'Times New Roman',serif;--ft:'Newsreader',Georgia,serif;--fu:'Inter',system-ui,sans-serif;
+--gut:max(5vw,16px,env(safe-area-inset-left,0px));--ease:cubic-bezier(.2,.7,.1,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-type=b]{--fd:'Fraunces',Georgia,serif;--ft:'Source Serif 4',Georgia,serif;--fu:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fu);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+a{color:inherit}
+.disp{font-family:var(--fd);font-weight:400;letter-spacing:-.01em;font-optical-sizing:auto}
+.ser{font-family:var(--ft)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.muted{color:var(--t6)}
+.wrap{padding-left:var(--gut);padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1320px;margin:0 auto}
+/* prototype bar */
+.proto{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink);color:var(--bg);font-size:13px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:51}
+.proto .in{display:flex;align-items:center;gap:16px;min-height:46px;flex-wrap:wrap;padding-block:6px}
+.proto b{font-family:var(--fd);font-size:18px;font-weight:500;letter-spacing:.01em}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs a{flex:none;padding:7px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;opacity:.72}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs a:hover{opacity:1}
+.seg{display:inline-flex;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:999px;padding:2px}
+.seg button{flex:none;background:none;border:0;padding:4px 10px;border-radius:999px;cursor:pointer;color:inherit}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.note{background:var(--cream);color:var(--t7);font-size:13px;padding-block:7px}
+.screen[hidden]{display:none}
+/* masthead */
+.mast{display:flex;align-items:center;gap:24px;padding-block:22px;border-bottom:1px solid var(--sand)}
+.logo{font-family:var(--fd);font-size:30px;letter-spacing:.02em;text-decoration:none}
+.mast nav{display:flex;gap:22px;font-size:14px;flex:1}
+.mast nav a{text-decoration:none;color:var(--t7)}
+.mast nav a:hover{color:var(--ink)}
+.mast .tools{display:flex;gap:14px;align-items:center;font-size:14px;color:var(--t7)}
+.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid var(--ink);background:none;border-radius:2px;cursor:pointer;font-size:14px;font-weight:500;text-decoration:none;transition:background .12s,color .12s}
+.btn.p{background:var(--bord);border-color:var(--bord);color:var(--on)}
+.btn.p:hover{background:var(--bord2);border-color:var(--bord2)}
+.btn.g{border-color:var(--sand)}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--bord);outline-offset:2px}
+.eb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--goldt);font-weight:500}
+/* photo placeholders */
+.ph{position:relative;overflow:hidden;background:#E4D8C4}
+.ph svg{display:block;width:100%;height:100%}
+.ph figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;background:rgba(251,248,242,.86);color:#5A5148;padding:3px 8px;border-radius:999px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
+.hero .ph{height:min(72svh,640px)}
+.hero figcaption{left:auto;right:10px}
+.hero .cap{position:absolute;left:var(--gut);bottom:clamp(24px,5vw,64px);max-width:min(560px,80%);background:var(--paper);padding:clamp(20px,3vw,40px)}
+.hero h1{font-size:clamp(34px,5vw,64px);line-height:1.02;margin:10px 0 14px}
+.hero p{font-family:var(--ft);font-size:19px;line-height:1.5;color:var(--t7);margin:0 0 22px}
+.sec{padding-block:clamp(40px,6vw,96px)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 16px;margin-bottom:28px;border-top:1px solid var(--ink);padding-top:14px}
+.sh h2{font-family:var(--fd);font-weight:400;font-size:clamp(28px,3.4vw,44px);margin:0;line-height:1.05}
+.sh a{font-size:14px;color:var(--bord)}
+.latest{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.9fr);gap:clamp(16px,2.4vw,40px);align-items:start}
+.card h3{font-family:var(--fd);font-weight:400;font-size:clamp(22px,2.2vw,30px);line-height:1.1;margin:14px 0 6px}
+.card p{margin:0;color:var(--t6);font-size:14px}
+.card .ph{aspect-ratio:4/5}
+.stack2{display:grid;gap:28px}
+.stack2 .ph{aspect-ratio:3/2}
+.list{border-top:1px solid var(--sand)}
+.list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--sand);text-decoration:none}
+.list a span:first-child{font-family:var(--ft);font-size:19px}
+.list a span:last-child{color:var(--t6);font-size:13px;white-space:nowrap}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,48px)}
+.cats a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--sand);text-decoration:none}
+.cats a b{font-family:var(--fd);font-weight:400;font-size:clamp(22px,2.2vw,30px)}
+.cats a i{font-style:normal;color:var(--t6);font-size:13px}
+.cats a:hover b{color:var(--bord)}
+.season{background:var(--cream)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,24%);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.rail>*{scroll-snap-align:start}
+.rail .ph{aspect-ratio:1}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.rank li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--sand);align-items:baseline}
+.rank{list-style:none;margin:0;padding:0}
+.rank li b{font-family:var(--fd);font-size:34px;font-weight:400;color:var(--gold);line-height:1}
+.rank li span{font-family:var(--ft);font-size:19px}
+.rank li small{display:block;color:var(--t6);font-size:13px;font-family:var(--fu)}
+.about{background:var(--plum);color:#F3E9EE}
+.about .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.about blockquote{margin:0;font-family:var(--fd);font-size:clamp(28px,3.6vw,48px);line-height:1.12}
+.about p{font-family:var(--ft);font-size:18px;color:#E3D3DC;margin:0}
+.foot{padding-block:40px;font-size:13px;color:var(--t6);display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--sand)}
+/* recipe */
+.rh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-block:clamp(24px,4vw,56px);align-items:center}
+.rh .ph{aspect-ratio:4/5}
+.rh h1{font-size:clamp(38px,5vw,68px);line-height:1;margin:12px 0 18px}
+.lead{font-family:var(--ft);font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:var(--t7);margin:0}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--sand);margin:28px 0 22px}
+.meta div{padding:12px 12px 12px 0}
+.meta dt{font-size:12px;color:var(--t6)}
+.meta dd{margin:2px 0 0;font-family:var(--fd);font-size:22px;white-space:nowrap}
+.meta2{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--t7);margin-bottom:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--sand);border-radius:999px;padding:4px 11px;font-size:13px;white-space:nowrap}
+.scalebar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 46px);z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--sand)}
+.scalebar .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:10px}
+.ctl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t6)}
+.ctl select{background:var(--paper);border:1px solid var(--sand);border-radius:2px;padding:7px 8px;font-size:14px;color:var(--ink)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--sand);border-radius:2px;background:var(--paper)}
+.step button{width:36px;height:36px;border:0;background:none;cursor:pointer;font-size:18px}
+.step output{min-width:34px;text-align:center;font-weight:600;color:var(--ink);font-size:15px}
+.toggle{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.toggle input{accent-color:var(--bord);width:16px;height:16px}
+.warns{flex-basis:100%;display:grid;gap:6px}
+.warn{font-size:13px;color:var(--ochre);display:flex;gap:8px;align-items:flex-start}
+.body2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,88px);padding-block:40px}
+.ings{align-self:start}
+.ings h2,.proc h2{font-family:var(--fd);font-weight:400;font-size:32px;margin:0 0 6px}
+.prep{margin-top:26px}
+.prep h3{font-family:var(--ft);font-style:italic;font-weight:400;font-size:21px;margin:0 0 6px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.prep h3 small{font:13px var(--fu);font-style:normal;color:var(--t6);white-space:nowrap}
+table.it{width:100%;border-collapse:collapse;font-size:15px}
+.it td{padding:7px 0;border-bottom:1px solid var(--sand);vertical-align:baseline}
+.it td.q{width:1%;white-space:nowrap;text-align:right;padding-right:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.it td.pc{width:1%;white-space:nowrap;text-align:right;color:var(--goldt);font-size:13px;padding-left:10px;font-variant-numeric:tabular-nums}
+.it tr.tot td{border-bottom:0;color:var(--t6);font-size:13px}
+.it tr.hl td{background:color-mix(in srgb,var(--champ) 28%,transparent)}
+.it .cls{font-size:11px;color:var(--plum);margin-left:6px}
+.proc .pt{display:flex;gap:14px;align-items:baseline;margin:36px 0 10px;border-top:1px solid var(--ink);padding-top:12px}
+.proc .pt span{font-family:var(--fd);font-size:30px;color:var(--gold);line-height:1}
+.proc .pt h3{font-family:var(--fd);font-weight:400;font-size:28px;margin:0}
+.proc ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.proc li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:12px 0}
+.proc li::before{content:counter(s);font-family:var(--fd);font-size:20px;color:var(--t6)}
+.proc li p{font-family:var(--ft);font-size:18px;line-height:1.62;margin:0}
+.ref{font-weight:600;border-bottom:1px dotted var(--gold);cursor:help}
+.ref:hover{background:color-mix(in srgb,var(--champ) 35%,transparent)}
+.params{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.params .chip{color:var(--t7);background:var(--paper)}
+.params .chip.t{border-color:color-mix(in srgb,var(--bord) 45%,var(--sand));color:var(--bord)}
+.alert{margin-top:8px;font-size:14px;color:var(--rust);display:flex;gap:8px}
+.tech{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:start}
+.diag{background:var(--paper);border:1px solid var(--sand);padding:clamp(16px,2vw,28px)}
+.diag svg{width:100%;height:auto;display:block}
+.legend{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:6px 18px;font-size:14px}
+.legend li{display:flex;gap:8px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:2px;flex:none}
+.notes h3{font-family:var(--fd);font-weight:400;font-size:24px;margin:24px 0 6px}
+.notes h3:first-child{margin-top:0}
+.notes p{font-family:var(--ft);font-size:17px;margin:0;color:var(--t7)}
+.pnote{background:var(--cream);padding:20px;margin-top:28px}
+.pnote textarea{width:100%;min-height:80px;border:1px solid var(--sand);background:var(--paper);padding:10px;font:16px var(--ft);color:var(--ink);border-radius:2px}
+/* cook mode */
+.cookwrap{padding-block:clamp(20px,4vw,56px)}
+.device{max-width:1180px;margin:0 auto;border:10px solid #1b1714;border-radius:34px;background:var(--paper);overflow:hidden;box-shadow:0 30px 60px -30px rgba(36,30,26,.45)}
+.cook{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);min-height:min(640px,78svh)}
+.cook.dark{--paper:#1d1814;--ink:#F1E9DC;--t6:#B5A898;--t7:#C9BCAB;--sand:#3a3029;--cream:#241d18;--bord:#D08A98;--goldt:#D9C29A;--on:#16120F;background:#16120F;color:#F1E9DC}
+.cside{background:var(--cream);padding:28px;display:flex;flex-direction:column;gap:20px}
+.cside h2{font-family:var(--fd);font-weight:400;font-size:26px;margin:4px 0 0;line-height:1.1}
+.bar{height:4px;background:var(--sand);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--bord);transition:width .24s var(--ease)}
+.need{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.need label{display:flex;align-items:center;gap:12px;padding:12px;background:var(--paper);border-radius:2px;font-size:18px;cursor:pointer;min-height:56px}
+.need input{width:24px;height:24px;accent-color:var(--bord)}
+.need b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.need input:checked+span{text-decoration:line-through;color:var(--t6)}
+.cmain{padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;gap:24px;background:var(--paper)}
+.cmain .txt{font-family:var(--ft);font-size:clamp(22px,2.4vw,30px);line-height:1.4;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tile{border:1px solid var(--sand);padding:16px 18px;border-radius:2px}
+.tile small{display:block;font-size:13px;color:var(--t6)}
+.tile strong{font-family:var(--fd);font-size:44px;font-weight:400;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile .row{display:flex;gap:8px;margin-top:8px}
+.tile button{min-height:44px;padding:0 16px;border:1px solid var(--sand);background:var(--paper);border-radius:2px;cursor:pointer;font-size:15px}
+.tile button.p{background:var(--bord);color:var(--on);border-color:var(--bord)}
+.cnav{display:flex;justify-content:space-between;gap:12px;margin-top:auto}
+.cnav button{min-height:60px;min-width:150px;font-size:17px;justify-content:center}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--t6)}
+/* atelier private */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:80svh;background:var(--paper)}
+.side{background:var(--cream);padding:24px 16px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--sand)}
+.side .logo{flex:none;font-size:24px;padding:0 10px 18px}
+.side a{flex:none;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:2px;text-decoration:none;color:var(--t7);font-size:14px}
+.side a.on{background:var(--paper);color:var(--ink);font-weight:500}
+.side .grp{font-size:12px;color:var(--t6);padding:16px 10px 4px}
+.main{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:28px}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.top h1{font-family:var(--fd);font-weight:400;font-size:clamp(30px,3vw,42px);margin:0;line-height:1.05}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;border:1px solid var(--sand);background:var(--bg);padding:8px 12px;border-radius:2px;min-width:min(320px,100%);color:var(--t6);font-size:14px}
+.search kbd{margin-left:auto;font:12px var(--fu);border:1px solid var(--sand);padding:1px 6px;border-radius:2px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(196px,1fr));gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.col{scroll-snap-align:start;background:var(--bg);border:1px solid var(--sand);padding:14px;display:flex;flex-direction:column;gap:10px}
+.col h2{font-size:13px;font-weight:600;margin:0 0 2px;display:flex;justify-content:space-between}
+.col h2 i{font-style:normal;color:var(--t6);font-weight:400}
+.rc{background:var(--paper);border:1px solid var(--sand);padding:12px 12px 10px;border-radius:2px;text-decoration:none;display:block}
+.rc:hover{border-color:var(--champ)}
+.rc b{display:block;font-family:var(--ft);font-weight:500;font-size:17px;line-height:1.25}
+.rc small{display:block;color:var(--t6);font-size:12px;margin-top:6px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.panel{border:1px solid var(--sand);padding:18px 20px;background:var(--paper)}
+.panel h3{font-size:13px;font-weight:600;margin:0 0 12px;color:var(--t7)}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.panel li small{display:block;color:var(--t6)}
+.badge{flex:none;font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+/* editor */
+.edhead{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--sand);padding-bottom:16px}
+.edhead h1{font-family:var(--fd);font-weight:400;font-size:clamp(26px,2.6vw,36px);margin:4px 0;line-height:1.1}
+.edtabs{display:flex;gap:4px;overflow-x:auto;font-size:14px;border-bottom:1px solid var(--sand);margin-top:-12px}
+.edtabs a{flex:none;padding:10px 12px;text-decoration:none;color:var(--t6);white-space:nowrap;border-bottom:2px solid transparent}
+.edtabs a.on{color:var(--ink);border-color:var(--bord)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
+.block{border:1px solid var(--sand);background:var(--paper)}
+.block header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--sand);gap:10px}
+.block header b{font-family:var(--ft);font-style:italic;font-weight:500;font-size:19px}
+.erow{display:grid;grid-template-columns:18px minmax(0,1fr) 96px 56px minmax(0,.8fr);gap:10px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--sand);font-size:14px}
+.erow.h{font-size:12px;color:var(--t6);padding-block:6px}
+.erow input{width:100%;border:1px solid var(--sand);background:var(--bg);padding:6px 8px;border-radius:2px;font-size:14px}
+.erow input.qty{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.ingp{display:flex;align-items:center;gap:6px;border:1px solid var(--sand);padding:5px 8px;border-radius:2px;background:var(--bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prov{width:8px;height:8px;border-radius:50%}
+.esteps{padding:8px 16px 14px;display:grid;gap:10px}
+.estep{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-family:var(--ft);font-size:16px}
+.estep>span{color:var(--t6);font-family:var(--fu);font-size:13px;padding-top:3px}
+.ment{font-family:var(--fu);font-size:13px;background:color-mix(in srgb,var(--champ) 30%,var(--paper));border:1px solid var(--champ);padding:1px 6px;border-radius:999px;white-space:nowrap}
+.chip,.btn{flex:none}
+.add{padding:10px 16px;font-size:14px;color:var(--bord)}
+.rail2{display:grid;gap:16px;position:sticky;top:60px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:14px}
+.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.qa li{display:flex;gap:8px;align-items:flex-start}
+.prop{border:1px solid color-mix(in srgb,var(--plum) 40%,var(--sand));background:color-mix(in srgb,var(--plum) 6%,var(--paper))}
+.prop .d{font-variant-numeric:tabular-nums}
+.prop del{color:var(--t6)}
+.prop ins{text-decoration:none;color:var(--sage);font-weight:600}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;padding-bottom:12px;position:relative;font-size:13px}
+.tl li::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--gold);margin-top:4px;background:var(--paper)}
+.tl li.cur::before{background:var(--bord);border-color:var(--bord)}
+/* design system */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw div{border:1px solid var(--sand);background:var(--paper);font-size:12px}
+.sw i{display:block;height:64px}
+.sw p{margin:0;padding:8px 10px;display:grid;gap:2px}
+.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.spec>div{border:1px solid var(--sand);background:var(--paper);padding:24px}
+.spec .d1{font-size:56px;line-height:1;margin:8px 0}
+.spec .t1{font-size:19px;line-height:1.6;margin:10px 0}
+@media (max-width:1100px){.ed{grid-template-columns:minmax(0,1fr)}.rail2{position:static}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.latest{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.latest .list{grid-column:1/-1}.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;padding:10px;align-items:center}.side .grp{display:none}.side .logo{padding:0 10px 0 0}.grid3{grid-template-columns:minmax(0,1fr)}.mast nav{display:none}}
+@media (max-width:760px){.rh,.body2,.tech,.two,.about .in,.spec{grid-template-columns:minmax(0,1fr)}.ings{position:static}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.cook{grid-template-columns:minmax(0,1fr)}.device{border-width:6px;border-radius:20px}.rail{grid-auto-columns:minmax(200px,70%)}.hero .ph{height:62svh}.hero .cap{position:relative;left:auto;bottom:auto;max-width:none;margin:-60px 16px 0}.erow{grid-template-columns:14px minmax(0,1fr) 80px 44px}.erow>:nth-child(5){display:none}.scalebar{top:calc(env(safe-area-inset-top,0px) + 82px)}}
+@media (max-width:600px){.proto .tabs{order:3;flex-basis:100%}.scalebar{position:static}.latest{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:minmax(0,1fr)}.mast .tools .t{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="proto">
+  <div class="in wrap">
+    <b>Atelier</b>
+    <nav class="tabs" aria-label="Schermate">
+      <a href="#home">Home</a><a href="#ricetta">Ricetta</a><a href="#preparazione">Preparazione</a><a href="#atelier">Area privata</a><a href="#editor">Editor</a><a href="#design">Design system</a>
+    </nav>
+    <span class="seg" role="group" aria-label="Direzione tipografica"><button type="button" id="tA" aria-pressed="true">Tipografia A</button><button type="button" id="tB" aria-pressed="false">B</button></span>
+  </div>
+</div>
+<div class="note wrap"><div class="in">Mockup di Fase 1 con contenuti di esempio: le fotografie sono segnaposto illustrati. Porzioni, stampi, unità e precisione ricalcolano davvero le dosi.</div></div>
+
+<!-- ============ HOME ============ -->
+<section class="screen" id="s-home">
+  <header class="mast wrap"><div class="in" style="display:contents">
+    <a class="logo" href="#home">Atelier</a>
+    <nav><a href="#ricetta">Ricette</a><a href="#home">Categorie</a><a href="#home">Raccolte</a><a href="#home">Tecniche</a><a href="#home">Atelier</a></nav>
+    <div class="tools"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="t">IT · EN</span><a href="#home" class="t">Accedi</a></div>
+  </div></header>
+  <div class="hero">
+    <figure class="ph" style="margin:0" data-ph="entremets" data-wide data-cap="Fotografia principale · segnaposto"></figure>
+    <div class="cap">
+      <div class="eb">La ricetta del momento</div>
+      <h1 class="disp">Entremets cioccolato, lampone e sablé breton</h1>
+      <p>Un cremoso al 64% su un inserto di lampone, avvolto da una mousse leggera e chiuso da un sablé salato.</p>
+      <a class="btn p" href="#ricetta">Leggi la ricetta</a>
+    </div>
+  </div>
+  <div class="sec wrap"><div class="in">
+    <div class="sh"><h2>Ultime pubblicazioni</h2><a href="#ricetta">Tutte le ricette</a></div>
+    <div class="latest">
+      <a class="card" href="#ricetta" style="text-decoration:none"><figure class="ph" style="margin:0" data-ph="tart"></figure><div class="eb" style="margin-top:16px">Crostate</div><h3>Crostata frangipane, fichi e miele di castagno</h3><p>Pâte sucrée alla nocciola · 1 h 40 min</p></a>
+      <div class="stack2">
+        <a class="card" href="#ricetta" style="text-decoration:none"><figure class="ph" style="margin:0" data-ph="mono"></figure><h3>Dôme vaniglia e frutto della passione</h3><p>Monoporzioni · 12 pezzi</p></a>
+        <a class="card" href="#ricetta" style="text-decoration:none"><figure class="ph" style="margin:0" data-ph="brioche"></figure><h3>Brioche feuilletée</h3><p>Lievitati · 2 giorni</p></a>
+      </div>
+      <div class="list">
+        <a href="#ricetta"><span>Sablé diamant alla vaniglia</span><span>Biscotteria</span></a>
+        <a href="#ricetta"><span>Crema pasticcera di riferimento</span><span>Base</span></a>
+        <a href="#ricetta"><span>Bignè craquelin al caffè</span><span>Monoporzioni</span></a>
+        <a href="#ricetta"><span>Ganache montata al cioccolato bianco</span><span>Creme</span></a>
+        <a href="#ricetta"><span>Pastiera napoletana</span><span>Tradizionali</span></a>
+      </div>
+    </div>
+  </div></div>
+  <div class="sec wrap" style="padding-top:0"><div class="in">
+    <div class="sh"><h2>Categorie</h2><a href="#home">Indice completo</a></div>
+    <div class="cats" id="cats"></div>
+  </div></div>
+  <div class="sec wrap season"><div class="in">
+    <div class="sh"><h2>Di stagione · inverno</h2><a href="#home">La raccolta</a></div>
+    <div class="rail">
+      <a class="card" href="#ricetta" style="text-decoration:none"><figure class="ph" style="margin:0" data-ph="choc"></figure><h3>Praline al gianduia</h3><p>Cioccolateria</p></a>
+      <a class="card" href="#ricetta" style="text-decoration:none"><figure class="ph" style="margin:0" data-ph="cookies"></figure><h3>Biscotti speziati al burro nocciola</h3><p>Biscotteria</p></a>
+      <a class="card" href="#ricetta" style="text-decoration:none"><figure class="ph" style="margin:0" data-ph="cream"></figure><h3>Crème brûlée alla castagna</h3><p>Creme e mousse</p></a>
+      <a class="card" href="#ricetta" style="text-decoration:none"><figure class="ph" style="margin:0" data-ph="tart"></figure><h3>Tarte Tatin di pere</h3><p>Crostate</p></a>
+      <a class="card" href="#ricetta" style="text-decoration:none"><figure class="ph" style="margin:0" data-ph="brioche"></figure><h3>Panettone al cioccolato e arancia</h3><p>Lievitati</p></a>
+    </div>
+  </div></div>
+  <div class="sec wrap"><div class="in two">
+    <div><div class="sh"><h2>Tecniche e basi</h2></div>
+      <div class="list">
+        <a href="#ricetta"><span>Pâte sucrée e pâte sablée: la sabbiatura</span><span>Impasti</span></a>
+        <a href="#ricetta"><span>Crema inglese a 82–84 °C</span><span>Creme</span></a>
+        <a href="#ricetta"><span>Temperaggio del cioccolato fondente</span><span>Cioccolato</span></a>
+        <a href="#ricetta"><span>Meringa italiana a 121 °C</span><span>Meringhe</span></a>
+        <a href="#ricetta"><span>Gelatina: Bloom, fogli e massa gelatinica</span><span>Gelificanti</span></a>
+      </div></div>
+    <div><div class="sh"><h2>Le più consultate</h2></div>
+      <ol class="rank">
+        <li><b>1</b><span>Crema pasticcera di riferimento<small>Preparazioni di base</small></span></li>
+        <li><b>2</b><span>Entremets cioccolato, lampone e sablé breton<small>Torte moderne</small></span></li>
+        <li><b>3</b><span>Brioche feuilletée<small>Lievitati</small></span></li>
+        <li><b>4</b><span>Sablé diamant alla vaniglia<small>Biscotteria</small></span></li>
+      </ol></div>
+  </div></div>
+  <div class="sec wrap about"><div class="in">
+    <blockquote>Ogni ricetta è un esperimento riuscito, annotato con la precisione di un laboratorio.</blockquote>
+    <p>Atelier raccoglie ricette sviluppate, provate e riprovate: dosi in grammi, temperature al grado, tempi verificati. Ogni pagina si adatta al tuo stampo e alle tue porzioni.</p>
+  </div></div>
+  <footer class="wrap"><div class="in foot"><span class="logo" style="font-size:22px">Atelier</span><span>Ricette · Categorie · Raccolte · Tecniche · Privacy</span><span>Italiano · English</span></div></footer>
+</section>
+
+<!-- ============ RECIPE ============ -->
+<section class="screen" id="s-ricetta" hidden>
+  <header class="mast wrap"><div class="in" style="display:contents">
+    <a class="logo" href="#home">Atelier</a>
+    <nav><a href="#ricetta">Ricette</a><a href="#home">Categorie</a><a href="#home">Raccolte</a><a href="#home">Tecniche</a></nav>
+    <div class="tools"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="t">IT · EN</span></div>
+  </div></header>
+  <div class="wrap"><div class="in rh">
+    <figure class="ph" style="margin:0" data-ph="entremets" data-cap="Fotografia principale · segnaposto"></figure>
+    <div>
+      <div class="eb">Torte moderne · Avanzata</div>
+      <h1 class="disp">Entremets cioccolato, lampone e sablé breton</h1>
+      <p class="lead">Quattro preparazioni e un montaggio al contrario. Il sablé salato bilancia la dolcezza del cremoso, il lampone dà acidità e colore alla sezione.</p>
+      <dl class="meta">
+        <div><dt>Preparazione</dt><dd>1 h 30</dd></div>
+        <div><dt>Cottura</dt><dd>18 min</dd></div>
+        <div><dt>Riposo</dt><dd>12 h</dd></div>
+        <div><dt>Totale</dt><dd>14 h</dd></div>
+      </dl>
+      <div class="meta2"><span>Porzioni <b id="m-serv" class="num">10</b></span><span>Stampo <b id="m-mold">anello Ø 20 · h 4,5 cm</b></span><span>Allergeni: glutine, uova, latte · può contenere soia</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn p" href="#preparazione"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Inizia a cucinare</a><button class="btn g" type="button"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Salva</button></div>
+    </div>
+  </div></div>
+  <div class="scalebar wrap"><div class="in">
+    <div class="ctl">Porzioni <span class="step"><button type="button" id="svm" aria-label="Meno porzioni">−</button><output id="sv" class="num">10</output><button type="button" id="svp" aria-label="Più porzioni">+</button></span></div>
+    <label class="ctl">Stampo <select id="mold"></select></label>
+    <label class="ctl">Unità <select id="unit"><option value="g">grammi</option><option value="oz">once</option></select></label>
+    <label class="ctl">Precisione <select id="prof"><option value="kitchen">cucina</option><option value="professional">professionale</option><option value="exact">esatta</option></select></label>
+    <label class="ctl toggle"><input type="checkbox" id="pct"> % del pasticcere</label>
+    <span class="ctl" id="factor"></span>
+    <div class="warns" id="warns"></div>
+  </div></div>
+  <div class="wrap"><div class="in body2">
+    <aside class="ings"><h2>Ingredienti</h2><div id="ings"></div></aside>
+    <div class="proc"><h2>Procedimento</h2><div id="proc"></div></div>
+  </div></div>
+  <div class="wrap" style="padding-bottom:64px"><div class="in tech">
+    <div><div class="sh" style="margin-bottom:16px"><h2>Sezione del dolce</h2><span class="muted" style="font-size:13px">Schema generato dai dati degli strati</span></div>
+      <div class="diag"><svg id="layers" viewBox="0 0 640 300" role="img" aria-label="Schema della sezione dell'entremets"></svg><ul class="legend" id="legend"></ul></div></div>
+    <div class="notes">
+      <h3>Conservazione</h3><p>In congelatore fino a 3 settimane senza glassa. Glassato, in frigorifero a 4 °C per 48 ore.</p>
+      <h3>Errori da evitare</h3><p>Cuocere la crema inglese oltre 85 °C; incorporare la panna nella mousse sotto i 32 °C; montare il dolce con l'inserto non completamente congelato.</p>
+      <h3>Varianti</h3><p>Lampone → passion fruit (ridurre lo zucchero dell'inserto del 30%). Sablé breton → pâte sucrée al cacao.</p>
+      <div class="pnote"><b style="font-size:14px">Le tue note</b><p class="muted" style="font-size:13px;margin:4px 0 10px;font-family:var(--fu)">Visibili solo a te.</p><textarea id="pn" aria-label="Nota personale">Con il mio forno: 17 minuti, ripiano centrale.</textarea></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ COOK MODE ============ -->
+<section class="screen" id="s-preparazione" hidden>
+  <div class="wrap cookwrap"><div class="in">
+    <div class="sh" style="border:0;padding:0"><h2>Modalità preparazione · iPad orizzontale</h2><span class="seg" style="border-color:var(--sand)"><button type="button" id="ckL" aria-pressed="true">Giorno</button><button type="button" id="ckD" aria-pressed="false">Notte</button></span></div>
+    <div class="device"><div class="cook" id="cook">
+      <aside class="cside">
+        <div><div class="eb" id="ck-prep">Sablé breton</div><h2 id="ck-title">Entremets cioccolato e lampone</h2></div>
+        <div><div class="ctop"><span id="ck-count">Passaggio 1 di 16</span><span id="ck-scale"></span></div><div class="bar" style="margin-top:8px"><i id="ck-bar" style="width:6%"></i></div></div>
+        <div><div style="font-size:13px;color:var(--t6);margin-bottom:8px">Ti servono</div><ul class="need" id="ck-need"></ul></div>
+        <div id="ck-alert"></div>
+      </aside>
+      <div class="cmain">
+        <div class="ctop"><span>Schermo sempre acceso nell'app (Wake Lock)</span><span>← → o scorri</span></div>
+        <p class="txt" id="ck-text"></p>
+        <div class="tiles" id="ck-tiles"></div>
+        <div class="cnav"><button class="btn g" type="button" id="ck-prev">← Precedente</button><button class="btn p" type="button" id="ck-next">Successivo →</button></div>
+      </div>
+    </div></div>
+  </div></div>
+</section>
+
+<!-- ============ PRIVATE DASHBOARD ============ -->
+<section class="screen" id="s-atelier" hidden>
+  <div class="app">
+    <nav class="side" aria-label="Area privata">
+      <span class="logo">Atelier</span>
+      <a class="on" href="#atelier">Dashboard</a><a href="#editor">Ricette</a><a href="#atelier">Importa</a>
+      <span class="grp">Catalogo</span><a href="#atelier">Ingredienti</a><a href="#atelier">Stampi</a><a href="#atelier">Categorie</a>
+      <span class="grp">Pubblicazione</span><a href="#atelier">Home e raccolte</a><a href="#atelier">Libri</a><a href="#atelier">Media</a>
+      <span class="grp">Sistema</span><a href="#atelier">Utenti</a><a href="#atelier">Impostazioni</a><a href="#atelier">Registro</a>
+    </nav>
+    <div class="main">
+      <div class="top"><div><div class="muted" style="font-size:14px">Giovedì 3 dicembre</div><h1>Buongiorno</h1></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;flex:0 1 520px;justify-content:flex-end"><span class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Cerca ricette, ingredienti…<kbd>⌘K</kbd></span><a class="btn p" href="#editor">Nuova ricetta</a></div></div>
+      <div class="board" id="board"></div>
+      <div class="grid3">
+        <div class="panel"><h3>Riprendi da dove eri</h3><ul><li><a href="#editor">Entremets cioccolato e lampone</a><small>Bozza basata su v4 · 3 modifiche non pubblicate</small></li><li>Tarte au citron meringuée<small>Bozza v3 · modificata ieri</small></li></ul></div>
+        <div class="panel"><h3>Qualità da controllare</h3><ul><li><span style="color:var(--rust)">1 bloccante</span> · Paris-Brest nocciola<small>Craquelin: ingrediente senza quantità</small></li><li><span style="color:var(--ochre)">2 avvertimenti</span> · Tarte au citron<small>Meringa: manca la temperatura dello sciroppo</small></li></ul></div>
+        <div class="panel"><h3>Dal laboratorio</h3><ul><li>Panettone v7 · prova del 1° dicembre<small>Alveolatura migliore con 2 h in più di prima lievitazione. Da ripetere con farina W380.</small></li><li>Cremoso pistacchio · osservazione<small>La versione senza lattosio taglia a 4 °C: valutare più gelatina.</small></li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDITOR ============ -->
+<section class="screen" id="s-editor" hidden>
+  <div class="app">
+    <nav class="side" aria-label="Area privata">
+      <span class="logo">Atelier</span>
+      <a href="#atelier">Dashboard</a><a class="on" href="#editor">Ricette</a><a href="#atelier">Importa</a>
+      <span class="grp">Catalogo</span><a href="#atelier">Ingredienti</a><a href="#atelier">Stampi</a><a href="#atelier">Categorie</a>
+      <span class="grp">Pubblicazione</span><a href="#atelier">Home e raccolte</a><a href="#atelier">Libri</a><a href="#atelier">Media</a>
+    </nav>
+    <div class="main">
+      <div class="edhead">
+        <div><div class="muted" style="font-size:13px">Ricette › ATL-0042</div><h1>Entremets cioccolato, lampone e sablé breton</h1>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px"><span class="chip" style="color:var(--sage)">Pubblicata · v4</span><span class="chip">Bozza basata su v4 · 3 modifiche</span><span class="chip muted">Salvata 12 s fa</span></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn g" href="#ricetta">Anteprima</a><button class="btn g" type="button">Salva versione…</button><button class="btn p" type="button">Pubblica…</button></div>
+      </div>
+      <nav class="edtabs"><a href="#editor">Contenuto</a><a class="on" href="#editor">Preparazioni e procedimento</a><a href="#editor">Immagini e schemi</a><a href="#editor">Traduzioni · EN 0/36</a><a href="#editor">Laboratorio · 6</a><a href="#editor">Versioni · 4</a><a href="#editor">Qualità</a><a href="#editor">Pubblicazione</a></nav>
+      <div class="ed">
+        <div style="display:grid;gap:16px">
+          <div class="block">
+            <header><b>Sablé breton</b><span class="muted" style="font-size:13px">Componente · 1 di 5 · <span style="cursor:grab">⋮⋮</span></span></header>
+            <div class="erow h"><span></span><span>Ingrediente</span><span style="text-align:right">Quantità</span><span>Unità</span><span>Nota</span></div>
+            <div id="erows"></div>
+            <div class="add">+ Aggiungi ingrediente · sotto-ricetta</div>
+            <div style="border-top:1px solid var(--sand)" class="esteps" id="esteps"></div>
+            <div class="add" style="padding-top:0">+ Aggiungi passaggio <span class="muted">· scrivi @ per citare un ingrediente</span></div>
+          </div>
+          <div class="block"><header><b>Inserto al lampone</b><span class="muted" style="font-size:13px">4 ingredienti · 3 passaggi</span></header></div>
+          <div class="block"><header><b>Cremoso al cioccolato</b><span class="muted" style="font-size:13px">5 ingredienti · 4 passaggi</span></header></div>
+          <div class="block"><header><b>Mousse al cioccolato</b><span class="muted" style="font-size:13px">5 ingredienti · 3 passaggi</span></header></div>
+          <div class="block"><header><b>Montaggio e finitura</b><span class="muted" style="font-size:13px">1 ingrediente · 4 passaggi</span></header></div>
+        </div>
+        <div class="rail2">
+          <div class="panel"><h3>Sablé breton · calcoli dal vivo</h3><div class="kv" id="kv"></div></div>
+          <div class="panel qa"><h3>Qualità</h3><ul>
+            <li><span class="badge" style="color:var(--sage)">0 bloccanti</span><span>Pubblicabile</span></li>
+            <li><span class="badge" style="color:var(--ochre)">Avviso</span><span>Inserto: manca il tempo di riposo dopo l'abbattimento</span></li>
+            <li><span class="badge" style="color:var(--ochre)">Avviso</span><span>Mousse: l'acqua di idratazione della gelatina entra nel bilancio dei liquidi</span></li>
+            <li><span class="badge" style="color:var(--t6)">Mancante</span><span>Conservazione dopo la glassatura</span></li></ul></div>
+          <div class="panel prop"><h3 style="color:var(--plum)">Proposta dell'assistente · anteprima Fase 3</h3>
+            <p style="margin:0 0 10px;font-size:14px">«Vorrei un cremoso meno dolce»</p>
+            <ul style="font-size:14px"><li class="d">Cioccolato 64% → 70%: <del>120 g</del> <ins>110 g</ins></li><li class="d">Zucchero: <del>20 g</del> <ins>12 g</ins></li></ul>
+            <p style="font-size:13px;color:var(--t7);margin:10px 0">Rischio: struttura più compatta a 4 °C. Da provare in laboratorio.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" type="button" style="padding:7px 12px">Rifiuta</button><button class="btn g" type="button" style="padding:7px 12px">Modifica</button><button class="btn p" type="button" style="padding:7px 12px">Applica alla bozza</button></div></div>
+          <div class="panel"><h3>Versioni</h3><ol class="tl">
+            <li class="cur"><span><b>Bozza</b> · 3 modifiche<br><span class="muted">sale del sablé 1,2 → 1,5 g</span></span></li>
+            <li><span><b>v4</b> · pubblicata · 18 nov<br><span class="muted">«Mousse meno compatta: gelatina 4 → 3 g»</span></span></li>
+            <li><span><b>v3</b> · 2 nov<br><span class="muted">«Inserto più acido»</span></span></li>
+            <li><span><b>v2</b> · 20 ott</span></li></ol></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN SYSTEM ============ -->
+<section class="screen" id="s-design" hidden>
+  <div class="sec wrap"><div class="in" style="display:grid;gap:48px">
+    <div><div class="sh"><h2>Palette</h2><span class="muted" style="font-size:13px">Contrasto calcolato sullo sfondo attuale</span></div><div class="sw" id="sw"></div></div>
+    <div><div class="sh"><h2>Tipografia · confronto</h2></div>
+      <div class="spec">
+        <div><div class="eb">Proposta A · Classica</div><div class="d1" style="font-family:'Bodoni Moda',serif">Sablé breton</div><p class="t1" style="font-family:'Newsreader',serif">Sabbiare la farina con il burro freddo fino a ottenere una consistenza granulosa, senza scaldare l'impasto.</p><div style="font-family:Inter,sans-serif;font-size:15px" class="num">160 g · 110 g · 1,2 g · 82–84 °C</div><p class="muted" style="font-size:13px">Bodoni Moda · Newsreader · Inter</p></div>
+        <div><div class="eb">Proposta B · Contemporanea</div><div class="d1" style="font-family:'Fraunces',serif">Sablé breton</div><p class="t1" style="font-family:'Source Serif 4',serif">Sabbiare la farina con il burro freddo fino a ottenere una consistenza granulosa, senza scaldare l'impasto.</p><div style="font-family:'Instrument Sans',sans-serif;font-size:15px" class="num">160 g · 110 g · 1,2 g · 82–84 °C</div><p class="muted" style="font-size:13px">Fraunces · Source Serif 4 · Instrument Sans</p></div>
+      </div></div>
+    <div><div class="sh"><h2>Componenti</h2></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <button class="btn p" type="button">Azione primaria</button><button class="btn" type="button">Secondaria</button><button class="btn g" type="button">Discreta</button>
+        <span class="chip">Torte moderne</span><span class="chip" style="color:var(--bord);border-color:var(--bord)">160 °C ventilato</span><span class="chip">16–18 min</span>
+        <span class="badge" style="color:var(--rust)">Bloccante</span><span class="badge" style="color:var(--ochre)">Avvertimento</span><span class="badge" style="color:var(--plum)">Suggerimento</span><span class="badge" style="color:var(--t6)">Mancante</span>
+      </div></div>
+  </div></div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- data ---------- */
+const ING={
+ yolk:['tuorli','standard',0,9],sugar:['zucchero semolato','standard',0,1.2],butter:['burro 82% in pomata','standard',0,9.5],
+ flour:['farina debole W180','standard',1,.95],bp:['lievito chimico','sensitive',0,12],salt:['fior di sale','sensitive',0,20],
+ rasp:['purea di lampone','standard',0,8.5],gel:['gelatina in fogli 200 Bloom','sensitive',0,60],water:['acqua fredda','standard',0,0],
+ milk:['latte intero','standard',0,1.4],cream:['panna fresca 35%','standard',0,4.2],choc:['cioccolato fondente 64%','standard',0,16],
+ fresh:['lamponi freschi','standard',0,25]};
+const R=(k,f)=>({r:k,f});
+const PREPS=[
+ {t:'Sablé breton',items:[['a1','yolk',40],['a2','sugar',80],['a3','butter',110],['a4','flour',160],['a5','bp',6],['a6','salt',1.2]],
+  steps:[{x:['Montare ',R('a1'),' con ',R('a2'),' fino a ottenere una massa chiara e spumosa.'],eq:'planetaria · frusta',dur:[240,240]},
+   {x:['Unire ',R('a3'),' e mescolare con la foglia senza incorporare aria.'],eq:'planetaria · foglia'},
+   {x:['Aggiungere ',R('a4'),' setacciata con ',R('a5'),' e ',R('a6'),'; lavorare il minimo indispensabile.']},
+   {x:["Stendere a 4 mm tra due fogli, coppare con l'anello imburrato e cuocere nell'anello."],tc:160,tt:'forno ventilato',dur:[960,1080],alert:"Cuocere dentro l'anello: il sablé breton tende ad allargarsi."}]},
+ {t:'Inserto al lampone',items:[['b1','rasp',200],['b2','sugar',30],['b3','gel',4],['b4','water',20]],
+  steps:[{x:['Idratare ',R('b3'),' in ',R('b4'),' per 10 minuti.'],dur:[600,600]},
+   {x:['Scaldare ',R('b1'),' con ',R('b2'),' e sciogliervi la gelatina strizzata.'],tc:40,tt:'prodotto'},
+   {x:["Colare in un anello di 4 cm più piccolo dello stampo e abbattere fino a −18 °C al cuore."],tc:-18,tt:'al cuore'}]},
+ {t:'Cremoso al cioccolato',items:[['c1','milk',100],['c2','cream',100],['c3','yolk',40],['c4','sugar',20],['c5','choc',120]],
+  steps:[{x:['Portare a bollore ',R('c1'),' e ',R('c2'),'.']},
+   {x:['Versare su ',R('c3'),' mescolati con ',R('c4'),', riportare sul fuoco e cuocere la crema inglese.'],tc:83,tt:'prodotto',alert:'Oltre 85 °C i tuorli coagulano.'},
+   {x:['Versare la crema su ',R('c5'),' in tre volte, emulsionando con la spatola.'],dur:[120,120]},
+   {x:["Mixare, colare 8 mm sull'inserto congelato e abbattere."],eq:'mixer a immersione'}]},
+ {t:'Mousse al cioccolato',items:[['d1','milk',125],['d2','gel',3],['d3','water',15],['d4','choc',170],['d5','cream',280]],
+  steps:[{x:['Idratare ',R('d2'),' in ',R('d3'),'.'],dur:[600,600]},
+   {x:['Portare a bollore ',R('d1'),', sciogliervi la gelatina e versare su ',R('d4'),'; emulsionare.']},
+   {x:['Incorporare ',R('d5'),' semimontata in due volte.'],tc:35,tt:'massa',alert:'Sotto i 32 °C la mousse si rapprende prima del montaggio.'}]},
+ {t:'Montaggio e finitura',items:[['e1','fresh',null]],
+  steps:[{x:["Foderare l'anello con acetato e colare due terzi della mousse."]},
+   {x:['Inserire inserto e cremoso capovolti, completare con la mousse e chiudere con il sablé.']},
+   {x:['Abbattere almeno 4 ore, poi conservare a −18 °C.'],tc:-35,tt:'abbattitore',dur:[14400,14400]},
+   {x:['Sformare, glassare e decorare con ',R('e1'),'.']}]}];
+const ITEM={};PREPS.forEach(p=>p.items.forEach(([k,i,q])=>ITEM[k]={k,i,q,ing:ING[i]}));
+const MOLDS=[['r16','anello Ø 16 · h 4,5','round',160,45],['r18','anello Ø 18 · h 4,5','round',180,45],['r20','anello Ø 20 · h 4,5 (originale)','round',200,45],['r22','anello Ø 22 · h 4,5','round',220,45],['r24','anello Ø 24 · h 4,5','round',240,45],['r18h','anello Ø 18 · h 6 (alto)','round',180,60],['q20','quadrato 20 × 20 · h 4,5','square',200,45]];
+const BASE={serv:10,mold:MOLDS[2]};
+const area=m=>m[2]==='round'?Math.PI*(m[3]/2)**2:m[3]*m[3];
+const S={mode:'serv',serv:10,mold:'r20',unit:'g',prof:'kitchen',pct:false};
+try{const t=localStorage.getItem('atelier-type');if(t==='b')setType('b')}catch(e){}
+/* ---------- engine ---------- */
+function factor(){if(S.mode==='mold'){const m=MOLDS.find(x=>x[0]===S.mold);return area(m)/area(BASE.mold)}return S.serv/BASE.serv}
+function stepOf(g,cls){if(S.prof==='exact')return .01;if(cls==='sensitive')return g<=20?.1:g<=50?.5:1;if(S.prof==='professional')return g<10?.1:1;return g<10?.5:g<=1000?1:5}
+const nf=d=>new Intl.NumberFormat('it-IT',{minimumFractionDigits:0,maximumFractionDigits:d});
+function fmt(g,cls){
+  if(g==null)return 'q.b.';
+  if(S.unit==='oz'){const o=g/28.349523125;return nf(o<2?2:1).format(o)+' oz'}
+  let st=stepOf(g,cls),r=Math.round(g/st)*st;
+  if(r===0&&g>0){st=.01;r=Math.round(g/st)*st}
+  const d=st>=1?0:st>=.1?1:2;return nf(d).format(r)+' g'}
+const q=k=>ITEM[k].q==null?null:ITEM[k].q*factor();
+function refHtml(x){const it=ITEM[x.r],g=q(x.r);const name=it.ing[0];
+  if(g==null)return `<span class="ref" data-k="${x.r}">${esc(name)}</span>`;
+  return `<span class="ref" data-k="${x.r}">${fmt(g*(x.f||1),it.ing[1])} di ${esc(name)}</span>`}
+const text=st=>st.x.map(p=>typeof p==='string'?esc(p):refHtml(p)).join('');
+const dur=s=>{const m=Math.round(s/60);return m>=60?(m/60|0)+' h'+(m%60?' '+m%60+' min':''):m+' min'};
+const range=d=>d[1]<3600?Math.round(d[0]/60)+'–'+dur(d[1]):dur(d[0])+' – '+dur(d[1]);
+const tC=c=>nf(0).format(c)+' °C';
+/* ---------- recipe render ---------- */
+function renderRecipe(){
+  const f=factor(),m=S.mode==='mold'?MOLDS.find(x=>x[0]===S.mold):BASE.mold;
+  const serv=S.mode==='mold'?Math.round(BASE.serv*f):S.serv;
+  $('#sv').textContent=serv;$('#m-serv').textContent=serv;
+  $('#m-mold').textContent=S.mode==='mold'?m[1].replace(' (originale)',''):(f===1?'anello Ø 20 · h 4,5 cm':'equivalente: anello Ø '+nf(1).format(20*Math.sqrt(f))+' cm');
+  $('#factor').innerHTML=`Fattore <b class="num" style="color:var(--ink)">× ${nf(3).format(f)}</b>`;
+  const w=[];
+  if(S.mode==='mold'&&m[4]!==BASE.mold[4])w.push(`Lo stampo è più alto (${nf(1).format(m[4]/10)} cm invece di 4,5). A parità di spessore degli strati servono × ${nf(2).format(f)}; per riempirlo × ${nf(2).format(f*m[4]/BASE.mold[4])}. Tempi di cottura e risultato vanno verificati.`);
+  if(S.mode==='mold'&&m[2]!==BASE.mold[2])w.push('Forma diversa: il rapporto tra bordo e superficie cambia, la cottura dei bordi può variare.');
+  if(f!==1)w.push('I tempi indicati si riferiscono alla dose originale.');
+  if(S.unit==='oz')w.push('Le once sono esatte (1 oz = 28,3495 g); per gelatina e lievito conviene una bilancia in grammi.');
+  $('#warns').innerHTML=w.map(t=>`<div class="warn"><svg class="ico" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17v.5"/></svg><span>${esc(t)}</span></div>`).join('');
+  $('#ings').innerHTML=PREPS.map(p=>{
+    const flour=p.items.filter(([k])=>ITEM[k].ing[2]).reduce((a,[k])=>a+q(k),0);
+    const tot=p.items.reduce((a,[k])=>a+(q(k)||0),0);
+    const rows=p.items.map(([k])=>{const it=ITEM[k],g=q(k);const pc=S.pct&&flour?`<td class="pc">${nf(1).format(g/flour*100)}%</td>`:'';
+      const cl=it.ing[1]==='sensitive'?'<span class="cls" title="Ingrediente sensibile: precisione 0,1 g">± 0,1 g</span>':'';
+      return `<tr data-k="${k}"><td class="q">${fmt(g,it.ing[1])}</td><td>${esc(it.ing[0])}${cl}</td>${pc}</tr>`}).join('');
+    const tr=tot?`<tr class="tot"><td class="q">${fmt(tot,'standard')}</td><td>totale${S.pct&&flour?' · farina = 100%':''}</td>${S.pct&&flour?'<td></td>':''}</tr>`:'';
+    return `<div class="prep"><h3>${esc(p.t)}</h3><table class="it">${rows}${tr}</table></div>`}).join('');
+  $('#proc').innerHTML=PREPS.map((p,i)=>`<div class="pt"><span>${i+1}</span><h3>${esc(p.t)}</h3></div><ol>${p.steps.map(st=>{
+    const ch=[];if(st.tc!=null)ch.push(`<span class="chip t">${tC(st.tc)} ${esc(st.tt||'')}</span>`);
+    if(st.dur)ch.push(`<span class="chip">${st.dur[0]===st.dur[1]?dur(st.dur[0]):range(st.dur)}</span>`);
+    if(st.eq)ch.push(`<span class="chip">${esc(st.eq)}</span>`);
+    return `<li><div><p>${text(st)}</p>${ch.length?`<div class="params">${ch.join('')}</div>`:''}${st.alert?`<div class="alert"><b>!</b>${esc(st.alert)}</div>`:''}</div></li>`}).join('')}</ol>`).join('');
+  drawLayers(m);renderCook();
+}
+function drawLayers(m){
+  const D=m[3],H=m[4],sv=$('#layers'),W=640,Hs=300,px=Math.min(440/D,4.2),cx=W/2,base=250,w=D*px;
+  const L=[['Sablé breton',5,D,'#C9924F'],['Mousse al cioccolato',5,D,'#8A5A45'],['Cremoso al cioccolato',8,D-40,'#4A2A20',' · Ø '+nf(1).format((D-40)/10)+' cm'],['Inserto al lampone',12,D-40,'#B4404E',' · Ø '+nf(1).format((D-40)/10)+' cm'],['Mousse al cioccolato',H-30,D,'#8A5A45'],['Glassa',1.5,D+3,'#2A1612']];
+  let y=base,svg=`<line x1="20" x2="${W-20}" y1="${base+.5}" y2="${base+.5}" stroke="var(--sand)"/>`;
+  svg+=`<rect x="${cx-w/2-1.5*px}" y="${base-(H+1.5)*px}" width="${w+3*px}" height="${(H+1.5)*px}" fill="#2A1612"/>`;
+  svg+=`<rect x="${cx-w/2}" y="${base-(H-0)*px}" width="${w}" height="${(H-5)*px}" fill="#8A5A45"/>`;
+  const yS=base-5*px;svg+=`<rect x="${cx-w/2}" y="${yS}" width="${w}" height="${5*px}" fill="#C9924F"/>`;
+  const iw=(D-40)*px,yc=base-(10+8)*px;svg+=`<rect x="${cx-iw/2}" y="${yc}" width="${iw}" height="${8*px}" fill="#4A2A20"/>`;
+  const yi=base-(18+12)*px;svg+=`<rect x="${cx-iw/2}" y="${yi}" width="${iw}" height="${12*px}" fill="#B4404E"/>`;
+  svg+=`<path d="M${cx-w/2-1.5*px} ${base-(H+1.5)*px} h${w+3*px}" stroke="#E9D8B8" stroke-opacity=".35" stroke-width="2"/>`;
+  for(let i=0;i<7;i++){const rx=cx-w*.32+i*w*.105;svg+=`<circle cx="${rx}" cy="${base-(H+1.5)*px-7}" r="7" fill="#B4404E"/><circle cx="${rx-2}" cy="${base-(H+1.5)*px-9}" r="1.6" fill="#E9A3AB"/>`}
+  svg+=`<g font-family="Inter,system-ui" font-size="13" fill="var(--t7)" style="paint-order:stroke;stroke:var(--paper);stroke-width:4px"><line x1="${cx-w/2}" x2="${cx+w/2}" y1="${base+18}" y2="${base+18}" stroke="var(--t6)" stroke-width="1"/><text x="${cx}" y="${base+36}" text-anchor="middle">${m[2]==='square'?'lato':'Ø'} ${nf(1).format(D/10)} cm</text><line x1="${cx+w/2+3*px+12}" x2="${cx+w/2+3*px+12}" y1="${base}" y2="${base-H*px}" stroke="var(--t6)" stroke-width="1"/><text x="${cx+w/2+3*px+18}" y="${base-H*px/2+4}">h ${nf(1).format(H/10)} cm</text></g>`;
+  sv.innerHTML=svg;
+  $('#legend').innerHTML=L.map(l=>`<li><i style="background:${l[3]}"></i><span>${esc(l[0])} · <span class="num">${nf(1).format(l[1])} mm${l[4]||''}</span></span></li>`).join('');
+}
+/* ---------- controls ---------- */
+$('#mold').innerHTML=MOLDS.map(m=>`<option value="${m[0]}"${m[0]==='r20'?' selected':''}>${esc(m[1])}</option>`).join('');
+$("#svm").onclick=()=>{S.serv=Math.max(2,(S.mode==='mold'?Math.round(BASE.serv*factor()):S.serv)-1);S.mode='serv';$('#mold').value='r20';renderRecipe()};
+$("#svp").onclick=()=>{S.serv=Math.min(40,(S.mode==='mold'?Math.round(BASE.serv*factor()):S.serv)+1);S.mode='serv';$('#mold').value='r20';renderRecipe()};
+$('#mold').onchange=e=>{S.mold=e.target.value;S.mode='mold';renderRecipe()};
+$('#unit').onchange=e=>{S.unit=e.target.value;renderRecipe()};
+$('#prof').onchange=e=>{S.prof=e.target.value;renderRecipe()};
+$('#pct').onchange=e=>{S.pct=e.target.checked;renderRecipe()};
+document.addEventListener('mouseover',e=>{const r=e.target.closest('.ref');document.querySelectorAll('tr.hl').forEach(t=>t.classList.remove('hl'));if(r){const t=document.querySelector(`#ings tr[data-k="${r.dataset.k}"]`);if(t)t.classList.add('hl')}});
+/* ---------- cook mode ---------- */
+const FLAT=[];PREPS.forEach(p=>p.steps.forEach(st=>FLAT.push({p:p.t,st})));
+const C={i:0,timer:null,end:0,left:0,run:false};
+function renderCook(){
+  const {p,st}=FLAT[C.i],f=factor();
+  $('#ck-prep').textContent=p;$('#ck-count').textContent=`Passaggio ${C.i+1} di ${FLAT.length}`;
+  $('#ck-bar').style.width=((C.i+1)/FLAT.length*100)+'%';$('#ck-scale').textContent=f===1?'dose originale':'dose × '+nf(2).format(f);
+  $('#ck-text').innerHTML=text(st);
+  const refs=st.x.filter(x=>typeof x!=='string');
+  $('#ck-need').innerHTML=refs.length?refs.map(x=>`<li><label><input type="checkbox"><span><b>${q(x.r)==null?'q.b.':fmt(q(x.r),ITEM[x.r].ing[1])}</b> ${esc(ITEM[x.r].ing[0])}</span></label></li>`).join(''):'<li class="muted" style="font-size:15px">Nessun ingrediente nuovo in questo passaggio.</li>';
+  $('#ck-alert').innerHTML=st.alert?`<div style="border-left:3px solid var(--rust);padding:8px 12px;background:var(--paper)"><small style="display:block;font-size:12px;color:var(--t6)">Avvertenza</small><span style="font-size:17px">${esc(st.alert)}</span></div>`:'';
+  const tiles=[];
+  if(st.tc!=null)tiles.push(`<div class="tile"><small>Temperatura · ${esc(st.tt||'')}</small><strong>${tC(st.tc)}</strong></div>`);
+  if(st.dur){if(!C.run&&C.left===0)C.left=st.dur[1]*1000;tiles.push(`<div class="tile"><small>Timer · ${st.dur[0]===st.dur[1]?dur(st.dur[0]):range(st.dur)}</small><strong id="ck-clock">${clock()}</strong><div class="row"><button class="p" type="button" id="ck-go">${C.run?'Pausa':'Avvia'}</button><button type="button" id="ck-rs">Azzera</button></div></div>`)}
+  if(st.eq)tiles.push(`<div class="tile"><small>Attrezzatura</small><span style="font-size:20px">${esc(st.eq)}</span></div>`);
+  $('#ck-tiles').innerHTML=tiles.join('');
+  const go=$('#ck-go');if(go){go.onclick=toggleTimer;$('#ck-rs').onclick=()=>{stopTimer();C.left=st.dur[1]*1000;renderCook()}}
+  $('#ck-prev').disabled=C.i===0;$('#ck-next').disabled=C.i===FLAT.length-1;
+}
+const clock=()=>{const ms=C.run?Math.max(0,C.end-Date.now()):C.left,s=Math.ceil(ms/1000);return (s>=3600?(s/3600|0)+':':'')+String((s/60|0)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function toggleTimer(){if(C.run){C.left=Math.max(0,C.end-Date.now());stopTimer()}else{C.end=Date.now()+C.left;C.run=true;C.timer=setInterval(()=>{const el=$('#ck-clock');if(el)el.textContent=clock();if(Date.now()>=C.end){C.left=0;stopTimer();renderCook()}},250)}renderCook()}
+function stopTimer(){clearInterval(C.timer);C.run=false}
+function go(d){const n=C.i+d;if(n<0||n>=FLAT.length)return;stopTimer();C.left=0;C.i=n;renderCook()}
+$('#ck-prev').onclick=()=>go(-1);$('#ck-next').onclick=()=>go(1);
+document.addEventListener('keydown',e=>{if(location.hash!=='#preparazione')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let tx=null;$('#cook').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('#cook').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(dx<0?1:-1);tx=null});
+const ck=(dark)=>{$('#cook').classList.toggle('dark',dark);$('#ckD').setAttribute('aria-pressed',dark);$('#ckL').setAttribute('aria-pressed',!dark)};
+$('#ckD').onclick=()=>ck(true);$('#ckL').onclick=()=>ck(false);
+/* ---------- home & private ---------- */
+const CATS=[['Torte moderne',14],['Crostate',11],['Monoporzioni',9],['Lievitati',8],['Biscotteria',16],['Creme e mousse',12],['Cioccolateria',7],['Dolci tradizionali',10],['Preparazioni di base',23]];
+$('#cats').innerHTML=CATS.map(c=>`<a href="#ricetta"><b>${esc(c[0])}</b><i>${c[1]} ricette</i></a>`).join('');
+const COLS=[['In lavorazione','var(--t6)',[['Tarte au citron meringuée','Bozza v3 · 2 avvertimenti'],['Paris-Brest nocciola','Bozza v1 · 1 bloccante'],['Pain de Gênes','Bozza · creata ieri']]],
+ ['In sperimentazione','var(--plum)',[['Panettone al cioccolato e arancia','v7 · 3 prove registrate'],['Cremoso pistacchio senza lattosio','v2 · da provare']]],
+ ['Pronte','var(--sage)',[['Sablé diamant alla vaniglia','v2 · qualità superata']]],
+ ['Pubblicate','var(--bord)',[['Entremets cioccolato e lampone','v4 · modifiche non pubblicate'],['Crostata frangipane e fichi','v3 · IT'],['Bignè craquelin al caffè','v5 · IT'],['Crema pasticcera di riferimento','v6 · base · IT']]],
+ ['Archiviate','var(--t6)',[['Torta Sacher (prima stesura)','v2 · archiviata a giugno']]]];
+$('#board').innerHTML=COLS.map(c=>`<div class="col"><h2><span><span class="dot" style="background:${c[1]}"></span>${esc(c[0])}</span><i>${c[2].length}</i></h2>${c[2].map(r=>`<a class="rc" href="#editor"><b>${esc(r[0])}</b><small>${esc(r[1])}</small></a>`).join('')}</div>`).join('');
+/* editor live */
+const ER=[['a1','yolk',40,'a temperatura ambiente','author'],['a2','sugar',80,'','author'],['a3','butter',110,'in pomata, 18 °C','author'],['a4','flour',160,'setacciata','author'],['a5','bp',6,'','author'],['a6','salt',1.5,'','ai']];
+$('#erows').innerHTML=ER.map((r,i)=>`<div class="erow"><span class="prov" style="background:${r[4]==='ai'?'var(--plum)':'var(--champ)'}" title="${r[4]==='ai'?'Proposta AI accettata':'Autore'}"></span><span class="ingp">${esc(ING[r[1]][0])}</span><input class="qty" id="eq${i}" value="${nf(2).format(r[2])}" inputmode="decimal" aria-label="Quantità ${esc(ING[r[1]][0])}"><span>g</span><input value="${esc(r[3])}" aria-label="Nota"></div>`).join('');
+const ES=[['Montare ','@tuorli',' con ','@zucchero semolato',' fino a ottenere una massa chiara.'],['Unire ','@burro 82%',' e mescolare senza incorporare aria.'],['Aggiungere ','@farina debole',' setacciata con ','@lievito chimico',' e ','@fior di sale','.'],['Stendere a 4 mm e cuocere nell’anello.  ','#160 °C ventilato','#16–18 min']];
+$('#esteps').innerHTML=ES.map((s,i)=>`<div class="estep"><span>${i+1}</span><div>${s.map(p=>p[0]==='@'?`<span class="ment">${esc(p.slice(1))}</span>`:p[0]==='#'?` <span class="chip" style="font-family:var(--fu);font-size:12px">${esc(p.slice(1))}</span>`:esc(p)).join('')}</div></div>`).join('');
+function kv(){const v=ER.map((r,i)=>parseFloat(($('#eq'+i).value||'0').replace(',','.'))||0);const fl=v[3]||0,tot=v.reduce((a,b)=>a+b,0),cost=ER.reduce((a,r,i)=>a+v[i]/1000*ING[r[1]][3],0);
+  $('#kv').innerHTML=[['Totale',nf(1).format(tot)+' g'],...ER.map((r,i)=>[ING[r[1]][0],fl?nf(1).format(v[i]/fl*100)+'%':'—']),['Costo preparazione',nf(2).format(cost)+' €'],['Costo per porzione (10)',nf(2).format(cost/10)+' €']].map(([a,b])=>`<span>${esc(a)}</span><span>${b}</span>`).join('')}
+ER.forEach((r,i)=>$('#eq'+i).addEventListener('input',kv));kv();
+/* design swatches */
+const SW=[['paper','--paper'],['ivory','--bg'],['cream','--cream'],['sand','--sand'],['champagne','--champ'],['gold','--gold'],['gold-text','--goldt'],['ink','--ink'],['taupe-700','--t7'],['taupe-600','--t6'],['bordeaux','--bord'],['plum','--plum'],['sage','--sage'],['ochre','--ochre'],['rust','--rust']];
+function lum(rgb){const c=rgb.match(/[\d.]+/g).slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function swatches(){const probe=document.createElement('i');document.body.appendChild(probe);const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};const bg=lum(col('--bg'));
+  $('#sw').innerHTML=SW.map(([n,v])=>{const c=col(v),l=lum(c),r=(Math.max(l,bg)+.05)/(Math.min(l,bg)+.05);return `<div><i style="background:var(${v})"></i><p><b>${n}</b><span class="num">${c.startsWith('rgb')?'#'+c.match(/\d+/g).slice(0,3).map(x=>(+x).toString(16).padStart(2,'0')).join('').toUpperCase():c}</span><span class="muted num">${nf(1).format(r)}:1${r>=4.5?' · testo':r>=3?' · testo grande':' · decorativo'}</span></p></div>`}).join('');probe.remove()}
+/* ---------- photos (illustrated placeholders) ---------- */
+function photo(kind,wide){const VW=wide?900:400;
+  const bg=`<defs><linearGradient id="g${kind}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFE5D3"/><stop offset="1" stop-color="#D3C3A8"/></linearGradient><radialGradient id="l${kind}" cx=".18" cy=".1" r=".9"><stop offset="0" stop-color="#FFF9EE" stop-opacity=".85"/><stop offset=".6" stop-color="#FFF9EE" stop-opacity="0"/></radialGradient><pattern id="p${kind}" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6" stroke="#B9A88B" stroke-opacity=".18"/></pattern></defs><rect width="${VW}" height="500" fill="url(#g${kind})"/><rect width="${VW}" height="500" fill="url(#p${kind})"/>`;
+  const plate=(cx,cy,rx)=>`<ellipse cx="${cx+18}" cy="${cy+14}" rx="${rx}" ry="${rx*.32}" fill="#7A6A55" opacity=".22"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.32}" fill="#F7F2E8"/><ellipse cx="${cx}" cy="${cy-2}" rx="${rx*.78}" ry="${rx*.24}" fill="#EFE7D8"/>`;
+  const berry=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#A8323F"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.25}" fill="#E6A1A8"/>`;
+  let o='';
+  if(kind==='entremets'){o=plate(200,350,160)+`<path d="M90 245v95a110 34 0 0 0 220 0v-95z" fill="#3B1F18"/><path d="M90 330a110 34 0 0 0 220 0v14a110 34 0 0 1-220 0z" fill="#C9924F"/><ellipse cx="200" cy="245" rx="110" ry="34" fill="#2A1612"/><path d="M118 232c30-14 90-20 140-4" stroke="#F3E3C8" stroke-opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M100 260v70" stroke="#6B3A2C" stroke-width="10" opacity=".5"/>`+berry(170,236,10)+berry(188,240,9)+berry(204,232,10)+berry(222,239,8)+`<path d="M236 228l10-6 6 9-11 4z" fill="#D4B06A"/><path d="M164 224c2-8 8-10 14-6" stroke="#5F7A4E" stroke-width="3" fill="none"/>`}
+  if(kind==='tart'){o=plate(200,330,165)+`<ellipse cx="200" cy="300" rx="135" ry="44" fill="#B97A3F"/><ellipse cx="200" cy="292" rx="122" ry="38" fill="#D8AE73"/>`;for(let i=0;i<9;i++){const a=i/9*Math.PI*2,x=200+Math.cos(a)*78,y=292+Math.sin(a)*24;o+=`<ellipse cx="${x}" cy="${y}" rx="22" ry="11" fill="#6E2B3A"/><ellipse cx="${x}" cy="${y-1}" rx="14" ry="6" fill="#C4566A"/>`}o+=`<ellipse cx="200" cy="292" rx="22" ry="9" fill="#6E2B3A"/>`}
+  if(kind==='mono'){o=plate(200,360,170);[[120,300],[200,318],[280,300]].forEach(([x,y])=>o+=`<ellipse cx="${x}" cy="${y+24}" rx="50" ry="13" fill="#C9924F"/><path d="M${x-46} ${y+20}a46 52 0 0 1 92 0z" fill="#E6B847"/><path d="M${x-26} ${y-12}a30 30 0 0 1 22-14" stroke="#FFF4D6" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="${x+4}" cy="${y-30}" r="5" fill="#3B2A1E"/>`)}
+  if(kind==='brioche'){o=`<rect x="70" y="355" width="270" height="24" fill="#8A7458" opacity=".25" rx="6"/><path d="M80 370V250h240v120z" fill="#B97A3F"/>`;[110,165,220,275].forEach((x,i)=>o+=`<ellipse cx="${x+12}" cy="${240-(i%2)*8}" rx="42" ry="40" fill="#C4823F"/><ellipse cx="${x+2}" cy="${228-(i%2)*8}" rx="22" ry="16" fill="#E2A65C" opacity=".8"/>`);o+=`<path d="M80 300h240" stroke="#E9C08A" stroke-width="3" opacity=".6"/>`}
+  if(kind==='cookies'){o='';[[130,180],[260,150],[200,280],[110,360],[290,330],[210,420]].forEach(([x,y])=>{o+=`<ellipse cx="${x+8}" cy="${y+8}" rx="54" ry="54" fill="#7A6A55" opacity=".2"/><circle cx="${x}" cy="${y}" r="54" fill="#D49A55"/><circle cx="${x}" cy="${y}" r="44" fill="#E0AE6B"/>`;for(let k=0;k<6;k++)o+=`<circle cx="${x+Math.cos(k*1.1)*26}" cy="${y+Math.sin(k*1.7)*24}" r="3.2" fill="#7A4A2A"/>`})}
+  if(kind==='cream'){o=plate(200,370,150)+`<path d="M100 270v60a100 30 0 0 0 200 0v-60z" fill="#F4EFE6"/><ellipse cx="200" cy="270" rx="100" ry="30" fill="#E0B25A"/><ellipse cx="200" cy="268" rx="84" ry="22" fill="#C98A2E"/><path d="M140 262c30-10 70-12 110-2" stroke="#F6D79A" stroke-width="4" fill="none" opacity=".7"/><path d="M290 380l70-60" stroke="#3B2A1E" stroke-width="5" stroke-linecap="round"/>`}
+  if(kind==='choc'){o='';for(let r=0;r<3;r++)for(let c=0;c<3;c++){const x=90+c*85+(r%2)*20,y=150+r*110;o+=`<rect x="${x+8}" y="${y+10}" width="66" height="66" fill="#5C4A3A" opacity=".25" rx="4"/><rect x="${x}" y="${y}" width="66" height="66" rx="4" fill="#3A2019"/><path d="M${x+8} ${y+10}h40" stroke="#C49A52" stroke-width="2"/><circle cx="${x+48}" cy="${y+42}" r="4" fill="#D4B06A"/>`}}
+  if(wide)o=`<g transform="translate(530 40) scale(.92)">${o}</g>`;
+  return `<svg viewBox="0 0 ${VW} 500" preserveAspectRatio="${wide?'xMaxYMid':'xMidYMid'} slice" aria-hidden="true">${bg}${o}<rect width="${VW}" height="500" fill="url(#l${kind})"/></svg>`}
+document.querySelectorAll('[data-ph]').forEach(f=>{f.innerHTML=photo(f.dataset.ph,f.hasAttribute('data-wide'))+`<figcaption>${esc(f.dataset.cap||'Fotografia · segnaposto')}</figcaption>`});
+/* ---------- type & routing ---------- */
+function setType(t){document.documentElement.dataset.type=t;const a=document.getElementById('tA'),b=document.getElementById('tB');if(a){a.setAttribute('aria-pressed',t!=='b');b.setAttribute('aria-pressed',t==='b')}try{localStorage.setItem('atelier-type',t)}catch(e){}}
+$('#tA').onclick=()=>setType('a');$('#tB').onclick=()=>setType('b');
+if(document.documentElement.dataset.type==='b')setType('b');
+const SCREENS=['home','ricetta','preparazione','atelier','editor','design'];
+function route(){const h=location.hash.slice(1),s=SCREENS.includes(h)?h:'home';SCREENS.forEach(n=>$('#s-'+n).hidden=n!==s);document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+s?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(s==='design')swatches();if(h&&SCREENS.includes(h))window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+renderRecipe();route();
+}
+</script>
