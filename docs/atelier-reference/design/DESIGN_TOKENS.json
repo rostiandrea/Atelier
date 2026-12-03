@@ -1,0 +1,41 @@
+{
+  "brand": "Atelier",
+  "localeDefault": "it-IT",
+  "colors": {
+    "porcelain": "#F7F4EE",
+    "warmWhite": "#FFFEFB",
+    "ink": "#292522",
+    "warmGrey": "#827A72",
+    "line": "#E5DED4",
+    "plum": "#633B4B",
+    "bordeaux": "#783F4B",
+    "champagne": "#C5AD83",
+    "sage": "#A4A995"
+  },
+  "typography": {
+    "editorial": "Cormorant Garamond (or equivalent serif)",
+    "interface": "Inter (or equivalent sans-serif)",
+    "numeric": "tabular-nums"
+  },
+  "layout": {
+    "contentMaxWidth": "1280px",
+    "readingMaxWidth": "760px",
+    "pageGutterDesktop": "64px",
+    "pageGutterMobile": "20px",
+    "sectionSpacing": "72px",
+    "cardRadius": "12px",
+    "controlRadius": "8px"
+  },
+  "motion": {
+    "fast": "140ms",
+    "standard": "220ms",
+    "slow": "360ms",
+    "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)"
+  },
+  "accessibility": {
+    "minimumBodySize": "16px",
+    "visibleFocus": true,
+    "respectReducedMotion": true,
+    "verifyContrast": "WCAG 2.2 AA"
+  }
+}

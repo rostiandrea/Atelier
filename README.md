@@ -19,10 +19,13 @@ Piattaforma editoriale digitale per la pasticceria d'autore: un ambiente privato
 | 09 | [AI e immagini](docs/09-ai-integrazione.md) | Gateway indipendente dal provider, importazioni, assistente, QA, immagini, costi |
 | 10 | [Roadmap](docs/10-roadmap.md) | Fasi, milestone con criteri di accettazione, strategia di test e rilascio |
 | 11 | [Rischi e dipendenze](docs/11-rischi-dipendenze.md) | Rischi con mitigazioni, servizi esterni (gratuiti / a pagamento / alternative locali) |
+| 12 | [Allineamento al Reference Pack](docs/12-allineamento-reference.md) | Cosa si adotta dal pack, contraddizioni da decidere, lacune |
 
 Materiali di supporto:
 
-- **Mockup interattivo**: [`docs/mockups/atelier-mockup.html`](docs/mockups/atelier-mockup.html): home, ricetta con motore di calcolo funzionante, modalità preparazione, dashboard, editor, design system.
+- **Reference Pack** (riferimento editoriale e visivo ufficiale): [`docs/atelier-reference/`](docs/atelier-reference/README.md).
+- **Schermate dai wireframe del pack**: [`docs/mockups/atelier-reference-ui.html`](docs/mockups/atelier-reference-ui.html): home, ricetta con ricalcolo e modalità preparazione, studio privato.
+- **Mockup interattivo della Fase 1** (palette e contenuti demo superati dal Reference Pack, vedi doc 12): [`docs/mockups/atelier-mockup.html`](docs/mockups/atelier-mockup.html): home, ricetta con motore di calcolo funzionante, modalità preparazione, dashboard, editor, design system.
 - **Schema dati validato**: [`docs/schema/atelier-schema-draft.sql`](docs/schema/atelier-schema-draft.sql) + test delle invarianti. Per verificarlo (richiede PostgreSQL 16 installato):
 
 ```bash

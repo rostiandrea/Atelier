@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1100" viewBox="0 0 1440 1100">
+<rect width="1440" height="1100" fill="#F7F4EE"/>
+<text x="72" y="58" font-family="Georgia" font-size="32" fill="#292522">Atelier</text>
+<line x1="72" y1="86" x2="1368" y2="86" stroke="#E5DED4"/>
+<rect x="72" y="120" width="1296" height="420" rx="8" fill="#DDD4C8"/>
+<text x="112" y="172" font-family="Arial" font-size="13" letter-spacing="2" fill="#633B4B">TORTE MODERNE</text>
+<text x="112" y="250" font-family="Georgia" font-size="56" fill="#292522">Equilibrio</text>
+<text x="112" y="295" font-family="Georgia" font-size="28" fill="#292522">Cioccolato e lampone</text>
+<text x="112" y="345" font-family="Arial" font-size="16" fill="#514A44">Introduzione editoriale della ricetta, breve e sensoriale.</text>
+<text x="112" y="480" font-family="Arial" font-size="14" fill="#514A44">DIFFICOLTÀ  ·  TEMPI  ·  RESA  ·  STAMPO</text>
+<text x="72" y="610" font-family="Georgia" font-size="32" fill="#292522">Ingredienti</text>
+<rect x="72" y="645" width="390" height="365" rx="6" fill="#FFFEFB" stroke="#E5DED4"/>
+<text x="100" y="690" font-family="Arial" font-size="17" fill="#633B4B">Ricalcola la ricetta</text>
+<text x="100" y="735" font-family="Arial" font-size="14" fill="#292522">Porzioni   [ 8 − + ]</text>
+<text x="100" y="775" font-family="Arial" font-size="14" fill="#292522">Stampo     [ Ø 18 cm ]</text>
+<line x1="100" y1="805" x2="430" y2="805" stroke="#E5DED4"/>
+<text x="100" y="850" font-family="Arial" font-size="15" fill="#292522">Preparazione · Base croccante</text>
+<text x="100" y="885" font-family="Arial" font-size="14" fill="#827A72">80 g cioccolato fondente</text>
+<text x="100" y="915" font-family="Arial" font-size="14" fill="#827A72">45 g feuilletine</text>
+<text x="100" y="945" font-family="Arial" font-size="14" fill="#827A72">60 g pralinato</text>
+<text x="520" y="610" font-family="Georgia" font-size="32" fill="#292522">Procedimento</text>
+<text x="520" y="675" font-family="Arial" font-size="17" fill="#633B4B">01 — Preparare la base</text>
+<text x="520" y="710" font-family="Arial" font-size="15" fill="#514A44">Istruzione dettagliata, un'azione principale per passaggio.</text>
+<rect x="520" y="750" width="848" height="180" rx="6" fill="#E6DED4"/>
+<text x="550" y="845" font-family="Arial" font-size="14" fill="#827A72">Foto / diagramma contestuale</text>
+<text x="520" y="985" font-family="Arial" font-size="17" fill="#633B4B">02 — Proseguire con la preparazione successiva</text>
+</svg>

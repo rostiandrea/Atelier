@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+<rect width="1440" height="1000" fill="#F7F4EE"/>
+<text x="72" y="62" font-family="Georgia" font-size="34" fill="#292522">Atelier</text>
+<text x="1060" y="58" font-family="Arial" font-size="14" fill="#633B4B">RICETTE   RACCOLTE   CATEGORIE   IT</text>
+<line x1="72" y1="88" x2="1368" y2="88" stroke="#E5DED4"/>
+<rect x="72" y="126" width="1296" height="500" rx="8" fill="#DED6CA"/>
+<text x="120" y="220" font-family="Arial" font-size="13" letter-spacing="3" fill="#633B4B">RICERCA IN PASTICCERIA</text>
+<text x="120" y="300" font-family="Georgia" font-size="58" fill="#292522">Il gesto, la materia,</text>
+<text x="120" y="366" font-family="Georgia" font-size="58" fill="#292522">il tempo.</text>
+<text x="120" y="420" font-family="Arial" font-size="17" fill="#514A44">Un archivio editoriale dedicato alla pasticceria contemporanea.</text>
+<rect x="120" y="470" width="170" height="48" rx="5" fill="#633B4B"/>
+<text x="145" y="500" font-family="Arial" font-size="14" fill="#FFFEFB">Esplora le ricette</text>
+<text x="72" y="700" font-family="Georgia" font-size="34" fill="#292522">Selezione Atelier</text>
+<rect x="72" y="738" width="405" height="190" rx="6" fill="#E4D9D0"/>
+<rect x="517" y="738" width="405" height="190" rx="6" fill="#D9D8CE"/>
+<rect x="962" y="738" width="406" height="190" rx="6" fill="#E3D8D5"/>
+<text x="92" y="960" font-family="Arial" font-size="14" fill="#827A72">Raccolta editoriale</text>
+<text x="537" y="960" font-family="Arial" font-size="14" fill="#827A72">Ricetta in evidenza</text>
+<text x="982" y="960" font-family="Arial" font-size="14" fill="#827A72">Tecniche e preparazioni</text>
+</svg>

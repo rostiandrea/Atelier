@@ -1,0 +1,538 @@
+<title>Atelier · schermate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion editoriale, sommessa: libro francese di alta pasticceria
+   IDEA   una rivista-archivio di pasticceria: tavola fotografica, colonna di quantità, studio dell'autore
+   PICTURE still-life illustrato dell'entremets (segnaposto dichiarato, non fotografia)
+   COLOUR Porcelain/Warm White, Ink, Plum per le azioni, Bordeaux editoriale, Champagne e Sage solo dettagli (Reference Pack)
+   TYPE   Cormorant Garamond + Inter, cifre tabulari per le quantità
+   LAYOUT hero ampio con testo nel suo angolo quieto; ricetta a due colonne quantità/procedimento; studio con barra laterale scura */
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F4EE,#1B1816);--surface:light-dark(#FFFEFB,#24201D);--ink:light-dark(#292522,#F1ECE4);--soft:light-dark(#514A44,#CDC4B9);--grey:light-dark(#827A72,#9C928A);--line:light-dark(#E5DED4,#3A342F);
+--plum:light-dark(#633B4B,#DDB6C6);--on-plum:light-dark(#FFFEFB,#2A1A21);--bordeaux:light-dark(#783F4B,#E3AEB8);--champ:#C5AD83;--sage:#A4A995;--tint:light-dark(#F1EBE1,#2B2622);
+--s1:light-dark(#EFE8DD,#2B2521);--s2:light-dark(#E4DACB,#231E1B);--s3:light-dark(#D8CCBA,#1C1816);--s4:light-dark(#F6F1E8,#3A322C);--shadow:light-dark(#6B5A48,#000);
+--glow:light-dark(#fff,#C5AD83);--glowo:light-dark(.45,.10);--ease:cubic-bezier(.2,.7,.2,1);--r-card:12px;--r-ctl:8px;--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--plum);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.wrap{max-width:1280px;margin-inline:auto;padding-left:max(64px,env(safe-area-inset-left,0px));padding-right:max(64px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.08;margin:0}
+.num,.kpi b,.prep li .n,.meta dd,.step output{font-variant-numeric:lining-nums tabular-nums}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--bordeaux);font-weight:500}
+.muted{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--r-ctl);border:1px solid var(--plum);background:var(--plum);color:var(--on-plum);text-decoration:none;font-weight:500;font-size:15px;cursor:pointer;transition:background 220ms var(--ease),color 220ms var(--ease);white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--plum)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--plum) 8%,transparent)}
+.btn:hover{filter:brightness(1.08)}
+/* barra del prototipo */
+.proto{background:var(--ink);color:var(--bg);font-size:13px}
+.proto .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;min-height:44px;padding-block:6px}
+.proto b{font-weight:600}
+.proto nav{display:flex;gap:4px;margin-left:auto}
+.proto nav a,.proto button{color:var(--bg);text-decoration:none;padding:6px 10px;border-radius:6px;border:0;background:none;cursor:pointer;font-size:13px}
+.proto nav a[aria-current]{background:color-mix(in srgb,var(--bg) 16%,transparent)}
+.proto button[aria-pressed=true]{background:var(--champ);color:#292522}
+/* note di progetto */
+.note{display:none;border:1px dashed var(--champ);background:color-mix(in srgb,var(--champ) 12%,var(--surface));color:var(--ink);border-radius:var(--r-ctl);padding:10px 14px;font-size:14px;line-height:1.5;margin-block:12px}
+.note b{color:var(--bordeaux)}
+body.ann .note{display:block}
+/* header pubblico */
+.pub{border-bottom:1px solid var(--line);background:var(--bg)}
+.pub .wrap{display:flex;align-items:center;gap:32px;min-height:84px}
+.logo{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.01em;line-height:1}
+.pub nav{display:flex;gap:28px;margin-left:auto;align-items:center;font-size:15px}
+.pub nav a{color:var(--ink);text-decoration:none}
+.pub nav a:hover{color:var(--plum)}
+.lang{border:1px solid var(--line);border-radius:var(--r-ctl);padding:4px 10px;font-size:13px;color:var(--soft)}
+.menu{display:none;margin-left:auto}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-ctl);font-size:15px}
+.menu summary::-webkit-details-marker{display:none}
+.menu div{position:absolute;right:20px;left:20px;margin-top:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:8px;z-index:5;display:grid}
+.menu div a{padding:12px;color:var(--ink);text-decoration:none;border-radius:6px}
+/* home */
+.hero{position:relative;margin-top:40px;border-radius:var(--r-card);overflow:hidden;min-height:540px;display:flex;align-items:center;background:var(--s1)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{position:relative;padding:56px;max-width:min(600px,56%)}
+.hero h1{font-size:clamp(44px,5.4vw,72px);margin:18px 0 20px}
+.hero p{font-size:18px;color:var(--soft);max-width:30em;margin:0 0 32px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.sec{padding-top:72px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.sec-h h2{font-size:40px}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;gap:24px}
+.card{display:flex;flex-direction:column;gap:14px;color:var(--ink);text-decoration:none}
+.card .fig{border-radius:var(--r-card);overflow:hidden;background:var(--s1);position:relative;aspect-ratio:4/3}
+.card .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card h3{font-size:30px}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card:hover h3{color:var(--plum)}
+.card.big{grid-column:1/8;grid-row:1/3}
+.card.big .fig{aspect-ratio:auto;flex:1;min-height:420px}
+.card.s1,.card.s2{grid-column:8/13}
+.demo{display:inline-block;font-size:12px;font-weight:500;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:1px 9px;vertical-align:middle;letter-spacing:0;text-transform:none}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));column-gap:40px}
+.cats a{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:26px;color:var(--ink);text-decoration:none}
+.cats a::after{content:"→";font-family:var(--sans);font-size:16px;color:var(--grey);transition:transform 220ms var(--ease)}
+.cats a:hover::after{transform:translateX(4px);color:var(--plum)}
+.foot{margin-top:96px;border-top:1px solid var(--line);padding-block:40px 56px;font-size:14px;color:var(--soft)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:baseline}
+.foot .logo{font-size:26px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot nav a{color:var(--soft);text-decoration:none}
+/* ricetta */
+.crumb{font-size:14px;color:var(--soft);padding-top:28px}
+.crumb a{color:var(--soft)}
+.rhero{position:relative;margin-top:16px;border-radius:var(--r-card);overflow:hidden;min-height:440px;display:flex;align-items:flex-end;background:var(--s1)}
+.rhero>svg{position:absolute;inset:0;width:100%;height:100%}
+.rhero .txt{position:relative;padding:48px;max-width:min(620px,52%)}
+.rhero h1{font-size:clamp(48px,6vw,80px);margin:14px 0 4px}
+.rhero .sub{font-family:var(--serif);font-size:30px;font-style:italic;margin:0 0 18px}
+.rhero p{margin:0;color:var(--soft);font-size:17px;max-width:32em}
+.meta{display:flex;flex-wrap:wrap;gap:12px 48px;padding:28px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.meta dl{margin:0}
+.meta dt{font-size:13px;color:var(--soft)}
+.meta dd{margin:2px 0 0;font-family:var(--serif);font-size:24px}
+.meta details{font-size:14px;color:var(--soft);max-width:22em}
+.meta summary{cursor:pointer;color:var(--plum);font-size:13px;margin-top:2px}
+.meta .save{margin-left:auto;align-self:center;font-size:14px}
+.inav{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.inav .in{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.inav a{flex:none;padding:14px 0;color:var(--soft);text-decoration:none;font-size:15px;border-bottom:2px solid transparent}
+.inav a:hover,.inav a.on{color:var(--ink);border-color:var(--plum)}
+.inav .cook{flex:none;margin-left:auto;align-self:center;min-height:36px;padding:0 14px;font-size:14px}
+.rgrid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:64px;padding-top:56px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:28px}
+.panel h2{font-size:32px;margin-bottom:6px}
+.ctl{display:grid;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ctl .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ctl label,.ctl .lbl{font-size:14px;color:var(--soft)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r-ctl);overflow:hidden}
+.step button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:20px;color:var(--plum)}
+.step button:hover{background:var(--tint)}
+.step output{min-width:3.2em;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.mold{display:flex;gap:8px;align-items:center}
+.mold select,.mold input{height:44px;border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface);padding:0 10px;font-size:16px}
+.mold input{width:5.5em;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-ctl);padding:3px;gap:3px}
+.seg button{border:0;background:none;padding:0 14px;min-height:36px;border-radius:6px;cursor:pointer;font-size:14px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--plum);color:var(--on-plum)}
+.msg{font-size:14px;line-height:1.5;color:var(--soft);border-left:2px solid var(--champ);padding:2px 0 2px 12px;margin:0}
+.msg.warn{border-color:var(--bordeaux);color:var(--ink)}
+.reset{background:none;border:0;color:var(--plum);cursor:pointer;font-size:14px;padding:0;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+.ing h3{font-family:var(--sans);font-size:15px;font-weight:600;margin:24px 0 8px;display:flex;justify-content:space-between;gap:12px}
+.ing h3 span{font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ing ul{list-style:none;margin:0;padding:0}
+.ing li label{display:grid;grid-template-columns:22px 5.5em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+.ing li input{accent-color:var(--plum);width:18px;height:18px;transform:translateY(3px)}
+.ing li .q{text-align:right;font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap;transition:color 360ms var(--ease)}
+.ing li input:checked~span{color:var(--grey);text-decoration:line-through}
+.flash{color:var(--plum)!important}
+.proc h2{font-size:40px;margin-bottom:8px}
+.prep{padding-top:32px}
+.prep h3{font-size:30px;margin-bottom:16px;color:var(--ink)}
+.prep ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.prep li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.prep li .n{font-family:var(--serif);font-size:28px;color:var(--bordeaux);line-height:1}
+.prep li p{margin:0;font-size:17px;max-width:38em}
+.prep li small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+.mediaph{border:1px dashed var(--line);border-radius:var(--r-card);min-height:160px;display:grid;place-items:center;color:var(--soft);font-size:14px;text-align:center;padding:16px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:24px 48px;padding-top:24px}
+.notes h3{font-family:var(--sans);font-size:15px;font-weight:600;margin-bottom:6px}
+.notes p{margin:0;color:var(--soft)}
+.credits{margin-top:56px;padding:24px 28px;border-radius:var(--r-card);background:var(--tint);font-size:14px;color:var(--soft);display:grid;gap:6px}
+.credits b{color:var(--ink);font-weight:600}
+/* modalità preparazione */
+.cookm{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.cookm header{display:flex;align-items:center;gap:16px;padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}
+.cookm header .bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.cookm header .bar i{display:block;height:100%;background:var(--plum);transition:width 360ms var(--ease)}
+.cookm main{flex:1;overflow:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;padding:48px max(5vw,16px);max-width:1280px;width:100%;margin:0 auto;align-content:start}
+.cookm .big{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.2;margin:12px 0 20px}
+.cookm footer{display:flex;justify-content:space-between;gap:12px;padding:16px max(5vw,16px);border-top:1px solid var(--line)}
+/* studio */
+.studio{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:#292522;color:#F7F4EE;padding:36px 0;display:flex;flex-direction:column;gap:4px}
+.side .logo{color:#FFFEFB;font-size:30px;padding:0 32px}
+.side .tag{color:var(--champ);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:22px 32px 24px}
+.side a{color:#E9E2D7;text-decoration:none;padding:11px 32px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:8px;border-left:2px solid transparent}
+.side a:hover{background:#ffffff0d}
+.side a.on{color:#FFFEFB;border-color:var(--champ);background:#ffffff12}
+.side a small{font-size:11px;color:#B5ACA2;border:1px solid #514A44;border-radius:999px;padding:0 7px}
+.side hr{border:0;border-top:1px solid #3F3934;margin:14px 32px}
+.smain{padding:48px max(5vw,24px) 64px;max-width:1240px;width:100%}
+.smain h1{font-size:clamp(36px,3.6vw,46px)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:22px 24px;text-decoration:none;color:var(--ink);display:grid;gap:6px;transition:border-color 220ms var(--ease)}
+.kpi:hover{border-color:var(--plum)}
+.kpi span{font-size:14px;color:var(--soft);display:flex;align-items:baseline;gap:8px}.kpi .dot{transform:translateY(-1px)}
+.kpi b{font-family:var(--serif);font-weight:500;font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-top:48px;align-items:start}
+.sgrid h2{font-size:30px;margin-bottom:16px}
+.tbl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{white-space:nowrap;text-align:left;font-weight:500;font-size:13px;color:var(--soft);padding:16px 24px;border-bottom:1px solid var(--line)}
+td{padding:18px 24px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td a{color:var(--ink);text-decoration:none;font-weight:500}
+td a:hover{color:var(--plum)}
+.st{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:24px}
+.chk p{margin:0 0 14px;font-size:14px;color:var(--soft)}
+.chk ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:14px}
+.chk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;line-height:1.45}
+.chk li i{font-style:normal;font-weight:600;text-align:center}
+.chk .ok i{color:#5E6B4E}
+.chk .wa i{color:var(--bordeaux)}
+.chk .no{color:var(--ink)}
+.chk .no i{color:#fff;background:var(--bordeaux);border-radius:50%;width:20px;height:20px;line-height:20px;font-size:12px}
+.chk .btn{margin-top:18px;width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+[hidden]{display:none!important}
+@media (max-width:1080px){.rgrid{grid-template-columns:minmax(0,1fr);gap:48px}.sgrid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.pub nav{display:none}.menu{display:block}
+.mosaic{grid-template-columns:minmax(0,1fr)}.card.big,.card.s1,.card.s2{grid-column:auto;grid-row:auto}.card.big .fig{min-height:0;aspect-ratio:4/3;flex:none}
+.studio{grid-template-columns:minmax(0,1fr)}
+.side{flex-direction:row;align-items:center;overflow-x:auto;padding:12px max(20px,env(safe-area-inset-left,0px));gap:2px;position:sticky;top:0;z-index:5}
+.side .logo{font-size:24px;padding:0 16px 0 0;flex:none}.side .tag,.side hr{display:none}
+.side a{flex:none;padding:10px 12px;border-left:0;border-bottom:2px solid transparent;font-size:14px}.side a.on{border-color:var(--champ)}
+.cookm main{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:28px}}
+@media (max-width:640px){
+.hero{flex-direction:column;align-items:stretch;min-height:0;margin-top:20px}
+.hero>svg,.rhero>svg{position:relative;height:280px;flex:none}
+.hero .txt,.rhero .txt{padding:24px 20px 28px;background:var(--surface);max-width:none}
+.rhero{flex-direction:column;align-items:stretch;min-height:0}
+.rhero .sub{font-size:24px}
+.sec{padding-top:56px}.sec-h h2{font-size:34px}
+.meta{gap:12px 28px}.meta .save{margin-left:0}
+.panel{padding:20px}
+.proto nav{margin-left:0}
+.kpi b{font-size:38px}
+th,td{padding:12px 14px}
+.stack thead{display:none}.stack tr{display:grid;gap:4px;padding:14px 16px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{padding:0;border:0;display:flex;justify-content:space-between;gap:12px}.stack td::before{content:attr(data-l);color:var(--soft);font-size:13px}.stack td:first-child::before{content:none}.stack td:first-child{display:block}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<!-- definizioni grafiche condivise -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="glz" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7A4E40"/><stop offset=".45" stop-color="#47291F"/><stop offset="1" stop-color="#24140F"/></radialGradient>
+<linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#6E4638"/><stop offset=".35" stop-color="#3E241C"/><stop offset="1" stop-color="#1E110D"/></linearGradient>
+<linearGradient id="crumb" x1="0" x2="1"><stop offset="0" stop-color="#B58350"/><stop offset="1" stop-color="#6A4123"/></linearGradient>
+<linearGradient id="plate" x1="0" x2="1"><stop offset="0" stop-color="#FBF8F2"/><stop offset="1" stop-color="#D6CCBE"/></linearGradient>
+<radialGradient id="rbg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#E0566A"/><stop offset="1" stop-color="#8E1F33"/></radialGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F0EC"/><stop offset=".5" stop-color="#B9B7B0"/><stop offset="1" stop-color="#E2E0DA"/></linearGradient>
+<radialGradient id="glow" cx=".18" cy=".2" r=".7"><stop offset="0" style="stop-color:var(--glow);stop-opacity:var(--glowo)"/><stop offset="1" style="stop-color:var(--glow);stop-opacity:0"/></radialGradient>
+<symbol id="rasp" viewBox="-12 -12 24 24"><ellipse rx="10" ry="10.5" fill="#7E1A2C"/><g fill="url(#rbg)"><circle cx="0" cy="-6" r="3.6"/><circle cx="-5.4" cy="-3" r="3.6"/><circle cx="5.4" cy="-3" r="3.6"/><circle cx="-5.4" cy="3" r="3.6"/><circle cx="5.4" cy="3" r="3.6"/><circle cx="0" cy="6.2" r="3.6"/><circle r="3.6"/></g><g fill="#F6C3CA" opacity=".7"><circle cx="-1.2" cy="-7.2" r=".9"/><circle cx="-6.6" cy="-4.2" r=".9"/><circle cx="-1.2" cy="-1.2" r=".9"/><circle cx="-6.6" cy="1.8" r=".9"/></g></symbol>
+<symbol id="cake" viewBox="0 0 600 420">
+<ellipse cx="350" cy="372" rx="285" ry="42" fill="var(--shadow)" opacity=".28"/>
+<ellipse cx="300" cy="352" rx="292" ry="62" fill="url(#plate)"/>
+<ellipse cx="296" cy="346" rx="246" ry="47" fill="none" stroke="#CFC4B5" stroke-width="2" opacity=".7"/>
+<path d="M80 175V320A220 48 0 0 0 520 320V175Z" fill="url(#side)"/>
+<path d="M80 296V320A220 48 0 0 0 520 320V296A220 48 0 0 1 80 296Z" fill="url(#crumb)"/>
+<g fill="#5A351C" opacity=".55"><circle cx="130" cy="322" r="2.2"/><circle cx="190" cy="334" r="1.8"/><circle cx="260" cy="340" r="2.4"/><circle cx="330" cy="341" r="1.8"/><circle cx="410" cy="334" r="2.2"/><circle cx="470" cy="322" r="1.6"/></g>
+<ellipse cx="300" cy="175" rx="220" ry="48" fill="url(#glz)"/>
+<path d="M118 168C150 146 214 134 262 133" stroke="#fff" stroke-opacity=".28" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M84 190V250" stroke="#fff" stroke-opacity=".14" stroke-width="10" stroke-linecap="round"/>
+<polygon points="330,150 352,142 360,158 338,166" fill="#C5AD83"/><polygon points="342,148 352,145 355,152" fill="#E9D8B5"/>
+<use href="#rasp" x="360" y="148" width="30" height="30"/><use href="#rasp" x="388" y="158" width="28" height="28"/><use href="#rasp" x="372" y="170" width="30" height="30"/><use href="#rasp" x="404" y="176" width="24" height="24"/>
+<path d="M300 158c14-6 26-2 30 8-10-4-20-4-30-8z" fill="#2A1712"/>
+</symbol>
+</defs>
+</svg>
+
+<div class="proto"><div class="wrap">
+<span><b>Prototipo Atelier</b> · contenuti dimostrativi dal Reference Pack, non ricette validate</span>
+<nav aria-label="Schermate"><a href="#home">Home</a><a href="#ricetta">Ricetta</a><a href="#studio">Studio</a></nav>
+<button id="annBtn" aria-pressed="false" type="button">Note di progetto</button>
+</div></div>
+
+<header class="pub" id="pubHead"><div class="wrap">
+<a class="logo" href="#home">Atelier</a>
+<nav aria-label="Principale"><a href="#ricetta">Ricette</a><a href="#home-sel">Raccolte</a><a href="#home-cat">Categorie</a><span class="lang" title="Lingua: italiano">IT</span><a href="#studio">Accedi</a></nav>
+<details class="menu"><summary>Menu</summary><div><a href="#ricetta">Ricette</a><a href="#home-sel">Raccolte</a><a href="#home-cat">Categorie</a><a href="#studio">Accedi</a></div></details>
+</div></header>
+
+<!-- ===================== HOME ===================== -->
+<main id="v-home" class="view">
+<div class="wrap">
+<section class="hero" aria-labelledby="h-hero">
+<svg viewBox="0 0 1200 620" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<rect width="1200" height="620" fill="var(--s1)"/>
+<rect y="430" width="1200" height="190" fill="var(--s2)"/>
+<path d="M0 430H1200" stroke="var(--s3)" stroke-width="2"/>
+<path d="M600 470L1180 448L1230 640L520 640Z" fill="var(--s4)" opacity=".9"/>
+<path d="M640 500L1190 482M610 560L1210 540" stroke="var(--s3)" stroke-width="2" opacity=".6"/>
+<use href="#cake" x="600" y="150" width="600" height="420"/>
+<use href="#rasp" x="560" y="560" width="30" height="30"/><use href="#rasp" x="594" y="574" width="26" height="26"/>
+<polygon points="520,592 556,580 566,600 530,608" fill="#2E1A14"/>
+<rect width="1200" height="620" fill="url(#glow)"/>
+</svg>
+<div class="txt">
+<span class="eyebrow">Ricerca in pasticceria</span>
+<h1 id="h-hero">Il gesto, la materia, il tempo.</h1>
+<p>Un archivio in evoluzione dedicato alla ricerca in pasticceria.</p>
+<div class="ctas"><a class="btn" href="#ricetta">Esplora le ricette</a><a class="btn ghost" href="#home-about">Scopri Atelier</a></div>
+</div>
+</section>
+<div class="note"><b>A1, C8.</b> La struttura viene dal wireframe <code>public-home.svg</code>, i testi da <code>HOMEPAGE_CONTENT_EXAMPLE.md</code>. L'immagine è un'illustrazione segnaposto: il wireframe chiede di non usare i blocchi grigi come immagini finali, e qui al loro posto andrà fotografia reale.</div>
+
+<section class="sec" id="home-sel" aria-labelledby="h-sel">
+<div class="sec-h"><h2 id="h-sel">Selezione Atelier</h2><a href="#ricetta">Tutte le ricette →</a></div>
+<div class="mosaic">
+<a class="card big" href="#ricetta">
+<div class="fig"><svg id="scatter" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+<div><span class="eyebrow">Raccolta editoriale</span> <span class="demo">Demo</span><h3>Contrasti di stagione</h3><p>Cioccolato, frutta acidula e consistenze croccanti.</p></div>
+</a>
+<a class="card s1" href="#ricetta">
+<div class="fig"><svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="600" height="450" fill="var(--s2)"/><circle cx="300" cy="225" r="200" fill="url(#plate)"/><circle cx="300" cy="225" r="168" fill="none" stroke="#CFC4B5" stroke-width="2"/>
+<circle cx="312" cy="236" r="140" fill="var(--shadow)" opacity=".25"/><circle cx="300" cy="225" r="140" fill="url(#glz)"/>
+<path d="M200 170A120 120 0 0 1 280 110" stroke="#fff" stroke-opacity=".3" stroke-width="7" fill="none" stroke-linecap="round"/>
+<g id="crescent"></g><rect width="600" height="450" fill="url(#glow)"/></svg></div>
+<div><span class="eyebrow">Ricetta in evidenza</span> <span class="demo">Demo, non pubblicabile</span><h3>Equilibrio — cioccolato e lampone</h3><p>Torta moderna · Intermedia. Una composizione dimostrativa tra intensità e freschezza.</p></div>
+</a>
+<a class="card s2" href="#ricetta">
+<div class="fig"><svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="600" height="450" fill="var(--s4)"/>
+<path d="M-20 90C120 120 180 60 320 110S520 70 640 120M-20 300C100 260 220 340 360 290S540 330 640 280" stroke="var(--s3)" stroke-width="3" fill="none"/>
+<path d="M40 380C160 330 250 360 330 300S470 250 560 270" stroke="#A69C90" stroke-width="1.5" fill="none" opacity=".5"/>
+<path d="M120 260C150 200 260 190 330 215S470 230 500 270 420 340 330 330 150 330 120 260Z" fill="#3B2119"/>
+<path d="M170 250C210 225 280 222 330 236" stroke="#fff" stroke-opacity=".22" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g transform="rotate(-18 330 160)"><rect x="210" y="146" width="250" height="26" rx="13" fill="url(#steel)"/><rect x="440" y="148" width="120" height="22" rx="8" fill="#8A6A4C"/><rect x="440" y="148" width="120" height="7" rx="3" fill="#A9876A"/></g>
+<rect width="600" height="450" fill="url(#glow)"/></svg></div>
+<div><span class="eyebrow">Tecniche e preparazioni</span><h3>Preparazioni di base</h3><p>Le preparazioni riutilizzabili come componenti delle ricette.</p></div>
+</a>
+</div>
+<div class="note"><b>Component Guide.</b> <code>CollectionMosaic</code> usa formati diversi: il pack chiede di evitare card tutte uguali quando il contenuto è diverso. Qui le tre card del wireframe diventano un mosaico: la raccolta è più grande, ricetta e tecnica sono affiancate.</div>
+</section>
+
+<section class="sec" id="home-cat" aria-labelledby="h-cat">
+<div class="sec-h"><h2 id="h-cat">Categorie</h2></div>
+<nav class="cats" aria-label="Categorie" id="catList"></nav>
+</section>
+
+<section class="sec" id="home-about" aria-labelledby="h-about">
+<div class="sec-h"><h2 id="h-about">Come si usa una ricetta di Atelier</h2></div>
+<div class="notes">
+<div><h3>Quantità per il tuo stampo</h3><p>Le dosi si ricalcolano per porzioni o per forma e misura dello stampo, con un avviso quando l'altezza è diversa o non indicata.</p></div>
+<div><h3>Preparazione passo per passo</h3><p>In cucina la ricetta diventa una sequenza di passaggi grandi e leggibili, con gli ingredienti della preparazione in corso.</p></div>
+<div><h3>Dati dichiarati</h3><p>Tempi, temperature e rese compaiono solo quando sono indicati dall'autore. Un dato mancante non viene stimato.</p></div>
+</div>
+</section>
+</div>
+</main>
+
+<!-- ===================== RICETTA ===================== -->
+<main id="v-ricetta" class="view" hidden>
+<div class="wrap">
+<div class="crumb"><a href="#home">Ricette</a> / <a href="#home-cat">Torte moderne</a></div>
+<section class="rhero" aria-labelledby="h-r">
+<svg viewBox="0 0 1200 520" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<rect width="1200" height="520" fill="var(--s1)"/><rect y="370" width="1200" height="150" fill="var(--s2)"/>
+<use href="#cake" x="620" y="90" width="560" height="392"/>
+<use href="#rasp" x="590" y="460" width="28" height="28"/>
+<rect width="1200" height="520" fill="url(#glow)"/></svg>
+<div class="txt">
+<span class="eyebrow">Torte moderne</span> <span class="demo">Contenuto dimostrativo, non pubblicabile</span>
+<h1 id="h-r">Equilibrio</h1>
+<p class="sub">Cioccolato e lampone</p>
+<p>Una composizione dimostrativa che alterna intensità di cacao e freschezza del lampone.</p>
+</div>
+</section>
+
+<div class="meta">
+<dl><dt>Difficoltà</dt><dd>Intermedia</dd></dl>
+<details><summary>Cosa significa</summary>Proposta (B4): più preparazioni con assemblaggio, uso del termometro, tempi di riposo da rispettare.</details>
+<dl><dt>Resa</dt><dd class="num">8 porzioni</dd></dl>
+<dl><dt>Stampo</dt><dd class="num">Tondo Ø 18 cm</dd></dl>
+<a class="save" href="#studio">Accedi per salvare la ricetta</a>
+</div>
+<div class="note"><b>A11.</b> I tempi del file d'esempio sono <code>null</code>, quindi la riga dei metadati li <b>omette</b> invece di mostrare un'etichetta vuota. L'altezza dello stampo non è indicata e non compare. <b>A9:</b> chi non ha fatto l'accesso non vede il pulsante Preferiti, ma un invito ad accedere.</div>
+</div>
+
+<nav class="inav" aria-label="In questa pagina"><div class="wrap in">
+<a href="#r-ing" data-s="r-ing">Ingredienti</a><a href="#r-proc" data-s="r-proc">Procedimento</a><a href="#r-note" data-s="r-note">Note</a>
+<button class="btn cook" id="cookBtn" type="button">Modalità preparazione</button>
+</div></nav>
+
+<div class="wrap">
+<div class="rgrid">
+<aside class="panel" id="r-ing" aria-labelledby="h-ing">
+<h2 id="h-ing">Ingredienti</h2>
+<div class="ctl">
+<div class="row"><span class="lbl" id="l-por">Porzioni</span>
+<div class="step" role="group" aria-labelledby="l-por"><button type="button" id="pMinus" aria-label="Una porzione in meno">−</button><output id="pOut" aria-live="polite">8</output><button type="button" id="pPlus" aria-label="Una porzione in più">+</button></div></div>
+<div class="row"><label for="mShape">Stampo</label>
+<div class="mold"><select id="mShape" aria-label="Forma dello stampo"><option value="round">Tondo Ø</option><option value="square">Quadrato lato</option></select><input id="mDim" type="number" inputmode="decimal" min="6" max="60" step="0.5" value="18" aria-label="Misura in centimetri"><span class="muted">cm</span></div></div>
+<div class="row"><span class="lbl" id="l-unit">Unità</span><div class="seg" role="group" aria-labelledby="l-unit"><button type="button" data-u="g" aria-pressed="true">Grammi</button><button type="button" data-u="oz" aria-pressed="false">Once</button></div></div>
+<p class="msg" id="scaleMsg" hidden></p>
+<p class="msg warn" id="hMsg" hidden>L'altezza dello stampo non è indicata: verifica riempimento e cottura.</p>
+<button class="reset" id="resetBtn" type="button" hidden>Ripristina le dosi originali</button>
+</div>
+<div class="ing" id="ingList"></div>
+</aside>
+
+<div>
+<section class="proc" id="r-proc" aria-labelledby="h-proc">
+<h2 id="h-proc">Procedimento</h2>
+<p class="muted">Un'azione principale per passaggio. Temperature e durate compaiono quando l'autore le ha indicate.</p>
+<div id="procList"></div>
+<div class="note"><b>Wireframe.</b> Il riquadro «Foto / diagramma contestuale» appare solo se la ricetta ha media per quel passaggio. La ricetta d'esempio non ne ha, quindi nella pagina reale non viene mostrato nulla. Lo stesso vale per il diagramma di sezione e le ricette correlate (scheletro, punti 7 e 9).<div class="mediaph" style="margin-top:10px">Media contestuale, assente in questa ricetta</div></div>
+</section>
+
+<section class="sec" id="r-note" aria-labelledby="h-note" style="padding-top:56px">
+<h2 id="h-note" style="font-size:40px">Note</h2>
+<div class="notes">
+<div><h3>Nota tecnica</h3><p>Esempio di nota tecnica pubblicabile.</p></div>
+<div><h3>Allergeni</h3><p>Latte. Può contenere glutine.</p></div>
+</div>
+<div class="note"><b>Separazione.</b> La nota privata di laboratorio del file d'esempio («Verificare formula, bilanciamento…») non compare qui: vive solo nello studio e non entra mai nella versione pubblica della pagina. Conservazione e varianti non sono indicate, quindi sono omesse.</div>
+<div class="credits">
+<span><b>Crediti.</b> Autore: Atelier · Versione 1 · Lingua originale: italiano</span>
+<span><b>Immagini.</b> Illustrazione segnaposto, non è una fotografia del risultato. Nessuna immagine generata con AI.</span>
+<span><b>Avvertenza.</b> Contenuto dimostrativo per testare schema e interfaccia. Non è una ricetta completa né validata.</span>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+
+<!-- modalità preparazione -->
+<div class="cookm" id="cook" hidden role="dialog" aria-modal="true" aria-labelledby="ckTitle">
+<header><span class="logo" style="font-size:24px">Atelier</span><div class="bar"><i id="ckBar"></i></div><span class="num muted" id="ckCount"></span><button class="btn ghost" id="ckClose" type="button">Chiudi</button></header>
+<main>
+<div><span class="eyebrow" id="ckPrep"></span><p class="big" id="ckTitle"></p><p class="msg" id="ckInfo"></p></div>
+<div class="panel"><h2 style="font-size:26px">Per questa preparazione</h2><div class="ing" id="ckIng"></div></div>
+</main>
+<footer><button class="btn ghost" id="ckPrev" type="button">← Precedente</button><button class="btn" id="ckNext" type="button">Successivo →</button></footer>
+</div>
+
+<!-- ===================== STUDIO ===================== -->
+<div id="v-studio" class="view studio" hidden>
+<nav class="side" aria-label="Studio">
+<span class="logo">Atelier</span><span class="tag">Studio privato</span>
+<a class="on" href="#studio">Panoramica</a><a href="#studio">Ricette</a><a href="#studio">Importazioni <small>Fase 3</small></a><a href="#studio">Raccolte</a><a href="#studio">Pubblicazioni</a>
+<hr><a href="#studio">Archivio tecnico <small>B6</small></a><a href="#studio">Impostazioni</a><hr><a href="#home">Vai al sito ↗</a>
+</nav>
+<main class="smain">
+<h1 id="greet">Buongiorno.</h1>
+<p class="muted" id="today" style="margin:8px 0 0">Panoramica del lavoro editoriale</p>
+<div class="kpis" id="kpis"></div>
+<div class="note"><b>B2.</b> Ci sono 4 contatori per 7 stati: «In lavorazione» = Idea + Bozza, «Da revisionare» = In revisione + Approvate non ancora pubblicate. I numeri sono quelli del wireframe (dimostrativi).</div>
+<div class="sgrid">
+<section aria-labelledby="h-act"><h2 id="h-act">Attività recenti</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Ricetta</th><th>Stato</th><th>Ultima modifica</th></tr></thead><tbody id="actRows"></tbody></table></div>
+<div class="note"><b>B1.</b> Lo stato di lavoro e la pubblicazione sono due assi diversi: una ricetta può essere «Pubblicata · v3» con la «v4 in sperimentazione». Gli stati sono in italiano anche dove il wireframe usa «Testing» e «Review».</div>
+</section>
+<section aria-labelledby="h-chk"><h2 id="h-chk">Prima della pubblicazione</h2>
+<div class="chk"><p>Equilibrio — cioccolato e lampone · v1<br>Controllo da completare prima della pubblicazione.</p>
+<ul id="chkList"></ul>
+<button class="btn" type="button" disabled aria-describedby="chkWhy">Pubblica</button>
+<p id="chkWhy" style="margin:10px 0 0;font-size:13px">Le ricette dimostrative non si possono pubblicare.</p>
+</div></section>
+</div>
+</main>
+</div>
+
+<footer class="foot" id="pubFoot"><div class="wrap">
+<span class="logo">Atelier</span>
+<nav aria-label="Piè di pagina"><a href="#ricetta">Ricette</a><a href="#home-sel">Raccolte</a><a href="#home-cat">Categorie</a><a href="#home-about">Atelier</a><a href="#home">Italiano</a></nav>
+<span style="margin-left:auto">Prototipo di interfaccia · dicembre 2026</span>
+</div></footer>
+
+<script>
+{
+const R={servings:8,mold:{shape:'round',d:18},preps:[
+ {name:'Base croccante al cacao',items:[['Cioccolato fondente',80],['Feuilletine',45],['Pralinato',60]],steps:['Fondere il cioccolato e incorporare gli altri ingredienti.']},
+ {name:'Inserto al lampone',items:[['Purea di lampone',180],['Zucchero',35]],steps:['Esempio di passaggio: completare la preparazione secondo una formula validata.']}]};
+const CATS=['Torte moderne','Crostate','Monoporzioni','Lievitati','Biscotteria','Creme e mousse','Cioccolateria','Dolci tradizionali','Preparazioni di base'];
+const ST={IDEA:['Idea','var(--grey)'],DRAFT:['Bozza','var(--grey)'],TESTING:['In sperimentazione','var(--sage)'],REVIEW:['In revisione','var(--champ)'],PUBLISHED:['Pubblicata','var(--plum)']};
+const ACT=[['Equilibrio — cioccolato e lampone','DRAFT','Oggi',1],['Crostata alle nocciole','TESTING','Ieri',0],['Brioche sfogliata','REVIEW','28 nov',0]];
+const KPI=[['In lavorazione',4,'var(--grey)'],['In sperimentazione',3,'var(--sage)'],['Da revisionare',2,'var(--champ)'],['Pubblicate',12,'var(--plum)']];
+const CHK=[['no','Ricetta dimostrativa: pubblicazione bloccata (B5)'],['wa','Tempi di preparazione, cottura e riposo non indicati'],['wa',"Altezza dello stampo non indicata"],['wa','Passaggi senza temperature né durate'],['wa','Immagine principale segnaposto, non approvata (C1)'],['ok','Quantità e unità strutturate per ogni ingrediente'],['ok','Allergeni indicati']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const nf=(v,d)=>v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+let f=1,unit='g',src='servings',moldDim=18,moldShape='round';
+const area=(s,x)=>s==='round'?Math.PI*(x/2)**2:x*x;
+const A0=area('round',18);
+function fmt(g){
+ if(unit==='oz'){const o=g/28.349523125;return nf(o,o<10?2:1)+' oz'}
+ const st=g<20?.5:g<1000?1:5;const v=Math.round(g/st)*st;return nf(v,v%1?1:0)+' g'}
+function ingHTML(p,i,check){
+ const tot=p.items.reduce((a,x)=>a+x[1],0)*f;
+ return `<h3>${esc(p.name)}<span>${fmt(tot)}</span></h3><ul>${p.items.map((x,j)=>`<li><label>${check?`<input type="checkbox" id="c${i}-${j}">`:'<span></span>'}<span class="q">${fmt(x[1]*f)}</span><span>${esc(x[0])}</span></label></li>`).join('')}</ul>`}
+function renderIng(){
+ const checked=[...document.querySelectorAll('#ingList input:checked')].map(e=>e.id);
+ $('ingList').innerHTML=R.preps.map((p,i)=>ingHTML(p,i,true)).join('');
+ checked.forEach(id=>{const e=$(id);if(e)e.checked=true});
+ document.querySelectorAll('#ingList .q').forEach(q=>{q.classList.add('flash');setTimeout(()=>q.classList.remove('flash'),360)});
+ const por=R.servings*f;
+ $('pOut').textContent=Number.isInteger(Math.round(por*10)/10)?nf(por,0):'≈ '+nf(Math.round(por),0);
+ const m=$('scaleMsg'),h=$('hMsg'),r=$('resetBtn');const changed=Math.abs(f-1)>1e-9;
+ m.hidden=!changed;r.hidden=!changed;h.hidden=!changed;
+ if(src==='mold')m.textContent='Quantità ricalcolate in base allo stampo selezionato.';
+ else{const eq=moldShape==='round'?2*Math.sqrt(A0*f/Math.PI):Math.sqrt(A0*f);
+  m.textContent=`Quantità ricalcolate per ${nf(R.servings*f,0)} porzioni. Stampo equivalente a parità di altezza: ${moldShape==='round'?'Ø':'lato'} ${nf(Math.round(eq*2)/2,1)} cm.`}
+ if(document.activeElement!==$('mDim'))$('mDim').value=src==='mold'?moldDim:Math.round((moldShape==='round'?2*Math.sqrt(A0*f/Math.PI):Math.sqrt(A0*f))*2)/2;
+}
+function renderProc(){
+ let n=0;$('procList').innerHTML=R.preps.map(p=>`<div class="prep"><h3>${esc(p.name)}</h3><ol>${p.steps.map(s=>`<li><span class="n num">${String(++n).padStart(2,'0')}</span><p>${esc(s)}</p></li>`).join('')}</ol></div>`).join('')}
+$('pMinus').onclick=()=>{const p=Math.max(1,Math.round(R.servings*f)-1);f=p/R.servings;src='servings';renderIng()};
+$('pPlus').onclick=()=>{const p=Math.min(40,Math.round(R.servings*f)+1);f=p/R.servings;src='servings';renderIng()};
+const fromMold=()=>{const v=parseFloat($('mDim').value);if(!(v>=6&&v<=60))return;moldDim=v;moldShape=$('mShape').value;f=area(moldShape,v)/A0;src='mold';renderIng()};
+$('mDim').addEventListener('input',fromMold);
+$('mShape').addEventListener('change',()=>{const s=$('mShape').value;if(s==='square'&&src==='mold'){$('mDim').value=Math.round(Math.sqrt(area('round',moldDim))*2)/2}moldShape=s;fromMold()});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{unit=b.dataset.u;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderIng()});
+$('resetBtn').onclick=()=>{f=1;src='servings';moldShape='round';moldDim=18;$('mShape').value='round';$('mDim').value=18;renderIng()};
+// modalità preparazione
+const STEPS=R.preps.flatMap((p,i)=>p.steps.map(s=>({p,i,s})));let ck=0,lock=null;
+function drawCook(){const x=STEPS[ck];$('ckPrep').textContent=x.p.name;$('ckTitle').textContent=x.s;$('ckCount').textContent=`${ck+1} di ${STEPS.length}`;$('ckBar').style.width=((ck+1)/STEPS.length*100)+'%';
+ $('ckInfo').textContent='Nessuna temperatura o durata indicata per questo passaggio.';$('ckIng').innerHTML=ingHTML(x.p,'k'+x.i,false);$('ckPrev').disabled=ck===0;$('ckNext').textContent=ck===STEPS.length-1?'Fine':'Successivo →'}
+function openCook(){ck=0;$('cook').hidden=false;drawCook();$('ckNext').focus();try{navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})}catch(e){}}
+function closeCook(){$('cook').hidden=true;try{lock?.release()}catch(e){}$('cookBtn').focus()}
+$('cookBtn').onclick=openCook;$('ckClose').onclick=closeCook;
+$('ckPrev').onclick=()=>{if(ck>0){ck--;drawCook()}};
+$('ckNext').onclick=()=>{if(ck<STEPS.length-1){ck++;drawCook()}else closeCook()};
+document.addEventListener('keydown',e=>{if($('cook').hidden)return;if(e.key==='Escape')closeCook();if(e.key==='ArrowRight')$('ckNext').click();if(e.key==='ArrowLeft')$('ckPrev').click()});
+// home
+$('catList').innerHTML=CATS.map(c=>`<a href="#home-cat">${esc(c)}</a>`).join('');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let sc=`<rect width="600" height="560" fill="var(--s4)"/><path d="M0 380C160 350 330 420 600 360V560H0Z" fill="var(--s1)"/>`;
+for(let i=0;i<9;i++){const x=40+rnd()*520,y=40+rnd()*480,r=rnd()*360,w=50+rnd()*60;sc+=`<polygon transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${r.toFixed(0)})" points="0,0 ${w.toFixed(0)},8 ${(w*.8).toFixed(0)},34 6,26" fill="${i%3?'#3A2119':'#4E2F23'}"/>`}
+for(let i=0;i<16;i++){const x=30+rnd()*540,y=30+rnd()*500,s=26+rnd()*16;sc+=`<ellipse cx="${(x+4).toFixed(0)}" cy="${(y+s*.45).toFixed(0)}" rx="${(s*.45).toFixed(0)}" ry="${(s*.18).toFixed(0)}" fill="var(--shadow)" opacity=".2"/><use href="#rasp" x="${(x-s/2).toFixed(0)}" y="${(y-s/2).toFixed(0)}" width="${s.toFixed(0)}" height="${s.toFixed(0)}"/>`}
+for(let i=0;i<22;i++){sc+=`<circle cx="${(rnd()*600).toFixed(0)}" cy="${(rnd()*560).toFixed(0)}" r="${(2+rnd()*3).toFixed(1)}" fill="#5A3424"/>`}
+$('scatter').innerHTML=sc+'<rect width="600" height="560" fill="url(#glow)"/>';
+let cr='';for(let i=0;i<9;i++){const a=(200+i*14)*Math.PI/180,rr=112-(i%2)*14;cr+=`<use href="#rasp" x="${(300+Math.cos(a)*rr-15).toFixed(0)}" y="${(225+Math.sin(a)*rr-15).toFixed(0)}" width="30" height="30"/>`}
+$('crescent').innerHTML=cr+'<polygon points="350,250 372,242 380,258 358,266" fill="#C5AD83"/>';
+// studio
+const now=new Date(),hr=now.getHours();
+$('greet').textContent=(hr<13?'Buongiorno':hr<18?'Buon pomeriggio':'Buonasera')+'.';
+$('today').textContent=now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})+' · Panoramica del lavoro editoriale';
+$('kpis').innerHTML=KPI.map(k=>`<a class="kpi" href="#studio"><span><i class="dot" style="background:${k[2]}"></i>${esc(k[0])}</span><b>${k[1]}</b></a>`).join('');
+$('actRows').innerHTML=ACT.map(a=>`<tr><td><a href="#ricetta">${esc(a[0])}</a>${a[3]?' <span class="demo">Dimostrativa</span>':''}</td><td data-l="Stato"><span class="st"><i class="dot" style="background:${ST[a[1]][1]}"></i>${ST[a[1]][0]}</span></td><td data-l="Ultima modifica" class="num">${esc(a[2])}</td></tr>`).join('');
+$('chkList').innerHTML=CHK.map(c=>`<li class="${c[0]}"><i>${c[0]==='ok'?'✓':c[0]==='no'?'✕':'!'}</i><span>${esc(c[1])}</span></li>`).join('');
+// routing
+function route(){const h=(location.hash||'#home').slice(1);const v=h.startsWith('ricetta')||h.startsWith('r-')?'ricetta':h==='studio'?'studio':'home';
+ document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);$('pubHead').hidden=$('pubFoot').hidden=v==='studio';
+ document.querySelectorAll('.proto nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+ const t=document.getElementById(h);if(t&&!t.classList.contains('view')&&h!=='home'&&h!=='ricetta')t.scrollIntoView();else window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('annBtn').onclick=()=>{const on=document.body.classList.toggle('ann');$('annBtn').setAttribute('aria-pressed',on);try{localStorage.setItem('atelier-ann',on?'1':'0')}catch(e){}};
+try{if(localStorage.getItem('atelier-ann')==='1'){document.body.classList.add('ann');$('annBtn').setAttribute('aria-pressed','true')}}catch(e){}
+const secs=['r-ing','r-proc','r-note'];
+addEventListener('scroll',()=>{if($('v-ricetta').hidden)return;let cur=secs[0];secs.forEach(s=>{if($(s).getBoundingClientRect().top<120)cur=s});document.querySelectorAll('.inav a').forEach(a=>a.classList.toggle('on',a.dataset.s===cur))},{passive:true});
+renderIng();renderProc();route();
+}
+</script>

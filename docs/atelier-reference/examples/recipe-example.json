@@ -1,0 +1,115 @@
+{
+  "recipe": {
+    "id": "demo-atelier-lampone-cioccolato",
+    "slug": {
+      "it-IT": "torta-moderna-lampone-cioccolato"
+    },
+    "visibility": "PRIVATE",
+    "editorialStatus": "DRAFT",
+    "category": "Torte moderne",
+    "tags": [
+      "cioccolato",
+      "lampone",
+      "torta moderna"
+    ],
+    "version": 1,
+    "translations": {
+      "it-IT": {
+        "title": "Equilibrio — cioccolato e lampone",
+        "subtitle": "Esempio dimostrativo di struttura editoriale",
+        "intro": "Una composizione dimostrativa che alterna intensità di cacao e freschezza del lampone.",
+        "languageStatus": "ORIGINAL"
+      }
+    },
+    "difficulty": "INTERMEDIATE",
+    "timings": {
+      "preparationMinutes": null,
+      "cookingMinutes": null,
+      "restingMinutes": null,
+      "totalMinutes": null,
+      "note": "Tempi non definiti: esempio di schema, non ricetta validata."
+    },
+    "yield": {
+      "value": 8,
+      "unit": "portions"
+    },
+    "mold": {
+      "shape": "round",
+      "diameterCm": 18,
+      "heightCm": null
+    },
+    "preparations": [
+      {
+        "name": "Base croccante al cacao",
+        "ingredients": [
+          {
+            "name": "Cioccolato fondente",
+            "quantity": 80,
+            "unit": "g"
+          },
+          {
+            "name": "Feuilletine",
+            "quantity": 45,
+            "unit": "g"
+          },
+          {
+            "name": "Pralinato",
+            "quantity": 60,
+            "unit": "g"
+          }
+        ],
+        "steps": [
+          {
+            "text": "Fondere il cioccolato e incorporare gli altri ingredienti.",
+            "temperatureC": null,
+            "durationMinutes": null
+          }
+        ]
+      },
+      {
+        "name": "Inserto al lampone",
+        "ingredients": [
+          {
+            "name": "Purea di lampone",
+            "quantity": 180,
+            "unit": "g"
+          },
+          {
+            "name": "Zucchero",
+            "quantity": 35,
+            "unit": "g"
+          }
+        ],
+        "steps": [
+          {
+            "text": "Esempio di passaggio: completare la preparazione secondo una formula validata.",
+            "temperatureC": null,
+            "durationMinutes": null
+          }
+        ]
+      }
+    ],
+    "notes": {
+      "public": [
+        "Esempio di nota tecnica pubblicabile."
+      ],
+      "privateLab": [
+        "Verificare formula, bilanciamento, gelificazione, temperature e tempi prima di ogni pubblicazione."
+      ]
+    },
+    "allergens": [
+      "latte",
+      "possibile glutine"
+    ],
+    "media": [
+      {
+        "type": "HERO",
+        "origin": "PLACEHOLDER",
+        "approved": false,
+        "alt": "Immagine dimostrativa da sostituire"
+      }
+    ],
+    "qualityStatus": "NOT_VALIDATED"
+  },
+  "disclaimer": "Contenuto dimostrativo per testare schema e interfaccia. Non è una ricetta completa né validata; non pubblicare."
+}
