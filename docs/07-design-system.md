@@ -42,7 +42,7 @@ Dal Reference Pack, con una correzione di contrasto. Contrasti WCAG 2.2 su Warm 
 
 Testo bianco su Plum: 9,2. Il Warm Grey `#827A72` del pack non raggiunge 4,5 sul testo normale: è sostituito da `grey` `#736A63`.
 
-**Tema scuro**: stessa struttura (fondo `#1D1917`, testo `#EFE9E1`, prugna chiaro `#E0B9C8` per le azioni). È una variante per la sera e il laboratorio, non l'aspetto principale.
+**Sempre chiaro.** Il sito e lo studio restano chiari anche quando il dispositivo è impostato sul tema scuro: l'identità di Atelier è carta chiara. Una variante scura (fondo `#1D1917`, testo `#EFE9E1`, prugna chiaro `#E0B9C8`) resta progettata solo come scelta esplicita dell'utente, per esempio in modalità preparazione la sera, e non si attiva mai da sola.
 
 ## 3. Tipografia
 

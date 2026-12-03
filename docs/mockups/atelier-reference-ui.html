@@ -10,13 +10,14 @@
    COLOUR fondo Warm White, fascia Porcelain, Plum per titoli e azioni, Ink per il testo, Champagne/rosa solo per dettagli
    TYPE   Cormorant Garamond (titoli, anche maiuscolo spaziato) + Inter (testo, didascalie maiuscole)
    LAYOUT logotipo centrato, griglie a angoli vivi con didascalie sotto; ricetta foto 4:5 + scheda; studio chiaro a barra laterale */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#FFFEFB,#1D1917);--band:light-dark(#F5F0EA,#252019);--ink:light-dark(#2B2421,#EFE9E1);--soft:light-dark(#5A504A,#C8BEB3);--grey:light-dark(#736A63,#9A9087);--line:light-dark(#E7E0D6,#3A332D);
 --plum:light-dark(#633B4B,#E0B9C8);--on-plum:light-dark(#FFFEFB,#2A1A21);--rose:light-dark(#EBD9DA,#4A3239);--champ:#C5AD83;--sage:#A4A995;
 --ph1:light-dark(#EFE5DB,#2E2722);--ph2:light-dark(#EADADA,#33282B);--ph3:light-dark(#E2E0D6,#2A2A25);--ph4:light-dark(#F2EAE1,#2B2520);
 --glow:light-dark(rgb(255 255 255/.45),rgb(255 255 255/.06));--ease:cubic-bezier(.2,.7,.2,1);--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:light}
+html{background:#FFFEFB}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--plum);text-underline-offset:4px;text-decoration-thickness:1px}
