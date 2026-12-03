@@ -1,6 +1,8 @@
 # 12 · Allineamento al Reference Pack
 
-> Stato: **in attesa delle tue decisioni** · Fase 1 · documento di confronto tra `docs/atelier-reference/` e i documenti 01–11
+> Stato: **decisioni B1–B6 confermate e applicate** · Fase 1 · documento di confronto tra `docs/atelier-reference/` e i documenti 01–11
+>
+> Applicate in: schema SQL e test (42 controlli superati), doc 03, 04, 05, 06, 07 e 08. Dopo la conferma è seguita una revisione grafica (§D).
 
 Il Reference Pack è il riferimento editoriale e visivo ufficiale. Questo documento elenca dove la Fase 1 e il pack non coincidono, separando:
 
@@ -127,7 +129,24 @@ Sono aggiunte di dati senza conflitti. Le inserisco nello schema dopo il tuo via
 | C8 | **Testo dell'hero**: il wireframe dice «Un archivio editoriale dedicato alla pasticceria contemporanea», l'esempio di homepage «Un archivio in evoluzione dedicato alla ricerca in pasticceria» | Uso quello dell'esempio di homepage, che è il documento di contenuto. Il testo definitivo è un contenuto editoriale modificabile da te |
 | C9 | **Saluto nello studio**: «Buongiorno, Atelier.» | Il saluto usa il tuo nome visualizzato e cambia con l'ora («Buongiorno» / «Buonasera») |
 
-## D. Cosa resta invariato
+## D. Revisione grafica (dicembre 2026)
+
+La prima versione delle schermate è risultata troppo scura e con un aspetto «da AI». Le cause erano le illustrazioni vettoriali di dolci, la barra laterale e la barra superiore scure, gli angoli arrotondati e le etichette a pillola.
+
+Riferimenti indicati: Cédric Grolet (cedric-et-la-chocolaterie.com) e Atelier Damiano Carrara (atelierdamianocarrara.com). Le scelte che ne derivano sono nel [doc 07](07-design-system.md) §1:
+
+- fondo chiaro ovunque, studio compreso;
+- logotipo centrato e titoli di sezione in maiuscolo serif;
+- monogramma tipografico in apertura;
+- angoli vivi e nessuna ombra;
+- fotografie come segnaposto dichiarati con l'indicazione di regia, al posto delle illustrazioni.
+
+Due deviazioni dal pack, motivate dalla revisione:
+
+- **raggi a 0** invece di 12/8 px;
+- **`grey` `#736A63`** al posto del Warm Grey `#827A72`, per il contrasto.
+
+## E. Cosa resta invariato
 
 Restano validi i documenti 01–11 su:
 

@@ -70,6 +70,12 @@ flowchart LR
 | Durate | `1 h 20 min` | `1 hr 20 min` |
 | Frazioni pratiche (US) | — | `¾ cup` (arrotondamento a 1/8 con indicazione della quantità esatta in grammi) |
 
+**Lingua del contenuto ≠ formato** (decisione B3 del [doc 12](12-allineamento-reference.md)). Il Reference Pack indica `it-IT` come lingua predefinita. Nel modello:
+
+- la **lingua del contenuto** è il solo tag di lingua (`it`, `en`): le traduzioni sono per lingua e l'URL usa lo stesso tag (`/it/ricette`);
+- il **formato** è un tag BCP 47 completo (`it-IT`, `en-GB`, `en-US`) e decide separatori, date e unità predefinite. Ogni lingua ha un formato predefinito (`locales.default_format_locale`); l'utente può sceglierne un altro (`users.format_locale`), ad esempio inglese con formato `en-US`;
+- il **fuso orario** (`users.timezone`, IANA, es. `Europe/Rome`) è una terza preferenza separata e serve per date e timer.
+
 La lingua e il sistema di unità sono **indipendenti**: un utente italiano può volere le once, uno inglese i grammi. Tutta la formattazione passa da `packages/i18n/format` (basato su `Intl.NumberFormat` e `Intl.DateTimeFormat`), mai da concatenazioni manuali.
 
 ## 7. Test

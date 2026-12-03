@@ -1,6 +1,6 @@
 # 03 · Modello dati
 
-> Stato: **proposta per revisione** · Fase 1
+> Stato: **proposta per revisione** · Fase 1 · aggiornato con le decisioni B1–B6 e C1–C9 del [doc 12](12-allineamento-reference.md)
 > DDL completo e validato: [`schema/atelier-schema-draft.sql`](schema/atelier-schema-draft.sql) · Test delle invarianti: [`schema/invariants.test.sql`](schema/invariants.test.sql) · Esecuzione: `docs/schema/validate.sh`
 
 ## 1. Principi
@@ -8,7 +8,7 @@
 1. **Identità ≠ contenuto ≠ lingua.** La ricetta è un'identità stabile; il contenuto tecnico sta nelle versioni; i testi stanno nelle tabelle `*_translations`.
 2. **Le versioni salvate sono immutabili, e lo garantisce il database.** Un trigger rifiuta qualsiasi `UPDATE`, `DELETE` o `INSERT` sulle righe di una versione `committed`. Un bug applicativo non può riscrivere la storia.
 3. **Quantità in `numeric`, mai `float`.** Unità dichiarate, conversioni tramite il catalogo `units`.
-4. **Ciò che il database può garantire, lo garantisce**: un solo OWNER, una sola bozza per ricetta, una sola pubblicazione corrente, coerenza delle righe ingrediente, entitlement ben formati, audit in sola aggiunta, etichetta AI permanente.
+4. **Ciò che il database può garantire, lo garantisce**: un solo OWNER, una sola bozza per ricetta, una sola pubblicazione corrente, solo versioni approvate pubblicabili, ricette dimostrative mai pubblicabili, media non approvati che bloccano la pubblicazione, coerenza delle righe ingrediente, entitlement ben formati, audit in sola aggiunta, provenienza AI permanente.
 5. **Il sito pubblico legge solo il read model** (`publications` e `publication_renditions`).
 
 ## 2. Diagramma del nucleo
@@ -18,9 +18,13 @@ erDiagram
   RECIPES ||--o{ RECIPE_VERSIONS : "ha"
   RECIPES ||--o{ RECIPE_SLUGS : "slug per lingua"
   RECIPES ||--o{ RECIPE_NOTES : "note di laboratorio (private)"
-  RECIPES }o--|| CATEGORIES : "categoria"
+  RECIPES }o--|| CATEGORIES : "categoria primaria"
+  RECIPES ||--o{ RECIPE_CATEGORIES : "categorie secondarie"
   RECIPES ||--o{ PUBLICATIONS : "pubblicata come"
   RECIPE_VERSIONS ||--|| RECIPE_SCALING_PARAMETERS : "resa e stampo"
+  RECIPE_VERSIONS ||--o{ RECIPE_VERSION_APPROVALS : "approvazioni"
+  RECIPE_VERSIONS ||--o{ RECIPE_VERSION_SOURCES : "fonti"
+  RECIPE_VERSIONS }o--o| DIFFICULTY_LEVELS : "difficoltà"
   RECIPE_VERSIONS ||--o{ RECIPE_VERSION_TRANSLATIONS : "titolo, intro… per lingua"
   RECIPE_VERSIONS ||--o{ RECIPE_PREPARATIONS : "preparazioni"
   RECIPE_VERSIONS ||--o{ RECIPE_LAYERS : "strati"
@@ -63,17 +67,18 @@ erDiagram
 
 ## 3. Ricetta, versione, traduzione: come funziona
 
-### 3.1 Ciclo di vita
+### 3.1 Ciclo di vita della versione
 
 ```mermaid
 stateDiagram-v2
   [*] --> Bozza: crea ricetta / importa
   Bozza --> Bozza: modifiche (autosalvataggio)
   Bozza --> Versione_N: «Salva versione» + motivazione
+  Versione_N --> Approvata: «Approva» (solo OWNER)
+  Approvata --> Versione_N: «Revoca approvazione» (non se pubblicata)
+  Approvata --> Pubblicata: «Pubblica» (QA senza blocchi, media approvati)
+  Pubblicata --> Approvata: «Ritira»
   Versione_N --> Bozza: nuova bozza basata su N (copia)
-  Versione_N --> Pubblicata: «Pubblica» (QA senza blocchi)
-  Pubblicata --> Versione_N: «Ritira»
-  Versione_N --> Bozza: «Ripristina» una versione precedente
 ```
 
 - Ogni ricetta ha **al massimo una bozza** (`state = 'draft'`), modificabile e autosalvata.
@@ -81,6 +86,24 @@ stateDiagram-v2
 - Per continuare a lavorare si crea una nuova bozza **copiando** la versione di partenza (`based_on_version_id`). La copia è un'operazione transazionale dello use case `branchDraft`.
 - **Ripristinare** la versione 2 quando esiste la 5 significa creare una nuova bozza copiata dalla 2: la storia resta lineare e completa (v6 = "ripristino della v2").
 - **Pubblicare** punta sempre a una versione `committed`. Si può continuare a lavorare sulla bozza mentre online resta la versione pubblicata.
+
+### 3.1-bis Tre assi distinti per lo stato (decisione B1)
+
+I sette stati del Reference Pack (IDEA, DRAFT, TESTING, REVIEW, APPROVED, PUBLISHED, ARCHIVED) descrivono tre cose diverse. Il modello le tiene separate, così nessuno stato può contraddire un altro:
+
+| Asse | Dove | Valori | Chi lo cambia |
+|---|---|---|---|
+| **Stato di lavoro** della ricetta | `recipes.work_status` | `IDEA`, `DRAFT`, `TESTING`, `REVIEW`, `ARCHIVED` | L'OWNER, liberamente |
+| **Approvazione** di una versione | `recipe_version_approvals` | approvata / revocata | Solo l'OWNER, solo su versioni `committed` (trigger) |
+| **Pubblicazione** | `publications.is_current` | pubblicata / ritirata | Solo l'OWNER, solo versioni approvate (trigger) |
+
+`PUBLISHED` non è un valore di `work_status`: si ricava dalle pubblicazioni, quindi non può essere «pubblicata» una ricetta che non lo è. L'interfaccia mostra le combinazioni reali, ad esempio **«Pubblicata · v3»** e, accanto, **«v4 in sperimentazione»**.
+
+L'approvazione è una riga a parte, non una colonna della versione, perché la versione `committed` è immutabile. Un'approvazione non si cancella e non si modifica; si può solo revocare, e non mentre quella versione è online.
+
+**Contatori dello studio** (decisione B2): «In lavorazione» = IDEA + DRAFT · «In sperimentazione» = TESTING · «Da revisionare» = REVIEW + versioni approvate non ancora pubblicate · «Pubblicate» = ricette con pubblicazione corrente.
+
+**Ricette dimostrative** (decisione B5): `recipes.is_demo` impedisce la pubblicazione a livello di database. Una ricetta pubblicata non può diventare dimostrativa senza essere prima ritirata.
 
 ### 3.2 Perché si copiano le righe a ogni versione
 
@@ -144,6 +167,26 @@ Una riga ingrediente può essere:
 
 Fissare la versione della sotto-ricetta rende riproducibile il calcolo: se la crema pasticcera cambia, l'entremets pubblicato non cambia di nascosto. L'editor segnala quando esiste una versione più recente della sotto-ricetta.
 
+### 3.6 Media: provenienza e approvazione (decisione C1)
+
+Ogni media registra autore, licenza, fonte e, se contiene testo, la lingua (`content_language`). Le immagini generate con AI devono avere **provider, modello e prompt**, copiati dal job e immutabili: la provenienza resta anche se lo storico AI viene pulito.
+
+Ogni media ha uno stato di approvazione (`pending`, `approved`, `rejected`). Una versione si pubblica solo se **tutti** i media che usa (immagini, illustrazioni, diagrammi) sono approvati. Un media di origine `placeholder` non può mai essere approvato, quindi non può mai finire online.
+
+### 3.7 Altri dati aggiunti dal Reference Pack
+
+| Dato | Dove | Decisione |
+|---|---|---|
+| Lingua del contenuto (`it`) separata dal formato (`it-IT`) | `locales.code`, `locales.default_format_locale`, `users.format_locale` | B3 |
+| Fuso orario dell'utente (IANA, validato) | `users.timezone` | C4 |
+| Difficoltà con definizione localizzata | `difficulty_levels`, `difficulty_level_translations` | B4 |
+| Forma e temperatura dell'ingrediente | `preparation_items.temperature_c`, `preparation_item_translations.form` | C2 |
+| Descrizione estesa | `recipe_version_translations.description` | C3 |
+| Categorie secondarie | `recipe_categories` | C3 |
+| Fonti e attribuzioni (parte della versione, quindi immutabili) | `recipe_version_sources` | C3 |
+
+Lo stampo può non avere altezza (`molds.height_mm` nullo): il motore scala per superficie e mostra l'avviso del [doc 08](08-motore-ricette.md) (decisione C5).
+
 ## 4. Mappatura con le entità richieste dal brief
 
 | Entità del brief | Tabella/e | Note |
@@ -159,7 +202,7 @@ Fissare la versione della sotto-ricetta rende riproducibile il calcolo: se la cr
 | RecipeImages | `recipe_images` → `media_assets`, `media_variants` | |
 | RecipeIllustrations | `recipe_illustrations` | |
 | RecipeTechnicalDiagrams | `recipe_technical_diagrams` + `recipe_layers` | Il diagramma si rigenera dalla `spec` |
-| RecipeCategories / CategoryTranslations | `categories`, `category_translations` | Gerarchiche (`parent_id`) |
+| RecipeCategories / CategoryTranslations | `categories`, `category_translations`, `recipe_categories` | Gerarchiche (`parent_id`); primaria su `recipes`, secondarie in `recipe_categories` |
 | RecipeTags | `tags`, `tag_translations`, `recipe_tags` | |
 | RecipeNotes | `recipe_notes` | Solo private, escluse dal builder pubblico |
 | RecipeScalingParameters | `recipe_scaling_parameters`, `molds`, `units` | Snapshot delle misure dello stampo |
@@ -170,6 +213,7 @@ Fissare la versione della sotto-ricetta rende riproducibile il calcolo: se la cr
 | Purchases / Entitlements | `products`, `purchases`, `entitlements` | Predisposti |
 | AIJobs | `ai_jobs`, `ai_proposals`, `import_sources` | |
 | AuditLogs | `audit_logs` | Sola aggiunta |
+| *(dal Reference Pack)* | `recipe_version_approvals`, `recipe_version_sources`, `difficulty_levels` (+ `_translations`) | Doc 12 |
 | *(aggiunte)* | `locales`, `units`, `allergens`, `molds`, `collections`, `editorial_placements`, `qa_runs`, `qa_findings`, `recipe_daily_views`, `app_settings` | |
 
 ## 5. Invarianti verificate
@@ -188,6 +232,21 @@ Fissare la versione della sotto-ricetta rende riproducibile il calcolo: se la cr
 - l'audit log non si modifica e non si cancella;
 - un'immagine generata con AI è etichettata automaticamente, e né l'etichetta né l'origine si possono cambiare;
 - la purga definitiva (svuotamento del cestino) funziona solo con un flag di sessione esplicito.
+
+Aggiunti con le decisioni del Reference Pack:
+
+- una lingua del contenuto con regione (`it-IT`) viene rifiutata; un formato senza regione anche (B3);
+- un fuso orario inesistente viene rifiutato (C4);
+- una difficoltà fuori dai livelli definiti viene rifiutata (B4);
+- non si approva una bozza, e non approva un USER;
+- un'approvazione non si modifica e non si cancella, e non si revoca mentre la versione è pubblicata (B1);
+- non si pubblica una versione non approvata, né la versione di un'altra ricetta, né da parte di un USER; ricetta e versione di una pubblicazione non cambiano;
+- non si pubblica con una foto non approvata (C1);
+- una ricetta dimostrativa non si pubblica, e una ricetta pubblicata non diventa dimostrativa (B5);
+- `PUBLISHED` non è accettato come stato di lavoro;
+- un'immagine AI senza provider, modello e prompt viene rifiutata, e il prompt registrato non si modifica; un segnaposto non si approva (C1).
+
+In totale 42 controlli su 71 tabelle, tutti superati.
 
 ## 6. Note per l'implementazione (Fase 2)
 

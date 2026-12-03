@@ -87,12 +87,15 @@ Se lo stampo nuovo ha un'altezza diversa di oltre il 10% dall'originale, il moto
 
 Esempio: anello Ø 20 h 4,5 → Ø 18 h 6: superficie `0,81`, volume `0,81 × 6/4,5 = 1,08`.
 
+**Altezza non indicata** (decisione C5 del [doc 12](12-allineamento-reference.md)). Se l'altezza manca nello stampo originale o in quello scelto, il motore scala solo per superficie, non calcola il fattore di volume e non stima un'altezza. Emette invece `MOLD_HEIGHT_UNKNOWN`: *«L'altezza dello stampo non è indicata: verifica riempimento e cottura.»*
+
 ### 2.5 Avvisi tecnici
 
 | Codice | Quando | Messaggio (sintesi) |
 |---|---|---|
 | `FACTOR_EXTREME` | fattore < 0,25 o > 4 | Lievitati, montate e cotture non scalano linearmente: dividere in più impasti o verificare |
 | `MOLD_HEIGHT_CHANGED` | altezza ±10% | Vedi sopra |
+| `MOLD_HEIGHT_UNKNOWN` | altezza assente in uno dei due stampi e fattore ≠ 1 | Vedi sopra |
 | `MOLD_SHAPE_CHANGED` | da tonda a rettangolare ecc. | Il rapporto bordo/superficie cambia: possono cambiare tempi e cottura dei bordi |
 | `BAKE_TIME_NOT_SCALED` | ricetta con cottura e fattore ≠ 1 | I tempi indicati si riferiscono alla dose originale |
 | `LEAVENING_NONLINEAR` | lievito o agenti lievitanti e fattore > 2 | Il lievito può richiedere una correzione non lineare |

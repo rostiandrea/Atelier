@@ -109,4 +109,4 @@ gantt
 
 ## 5. Il prossimo passo concreto
 
-Dopo la tua approvazione di questa fase: **M2.1 Fondamenta**. Per partire mi servono le risposte a Q1 (NAS) e Q5 (tipografia); le altre domande possono aspettare.
+Dopo la tua approvazione di questa fase: **M2.1 Fondamenta**. Per partire manca la risposta a Q1 (modello del NAS, processore, RAM). Q5 (tipografia) è chiusa dal Reference Pack: Cormorant Garamond + Inter ([doc 07](07-design-system.md)). Le altre domande possono aspettare.

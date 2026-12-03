@@ -1,6 +1,6 @@
 # 04 · Ruoli, permessi e accesso ai contenuti
 
-> Stato: **proposta per revisione** · Fase 1
+> Stato: **proposta per revisione** · Fase 1 · aggiornato con il [doc 12](12-allineamento-reference.md)
 
 ## 1. Modello
 
@@ -34,7 +34,8 @@ Ogni use case applicativo la chiama tramite `assertCan(...)` **prima** di legger
 | Esportare / cancellare il proprio account (GDPR) | ❌ | ✅ | ❌ da UI (l'OWNER non si auto-cancella) |
 | Creare, modificare, duplicare, archiviare ricette | ❌ | ❌ | ✅ |
 | Salvare versioni, ripristinare, confrontare | ❌ | ❌ | ✅ |
-| Pubblicare / ritirare | ❌ | ❌ | ✅ (azione esplicita, sempre registrata nell'audit) |
+| Approvare una versione salvata / revocare l'approvazione | ❌ | ❌ | ✅ (revoca impossibile mentre la versione è online; garantito dal DB) |
+| Pubblicare / ritirare | ❌ | ❌ | ✅ solo versioni approvate, con media approvati, mai ricette dimostrative (azione esplicita, sempre registrata nell'audit; garantito dal DB) |
 | Usare importazioni, assistente AI, generazione immagini | ❌ | ❌ | ✅ |
 | Accettare proposte AI | ❌ | ❌ | ✅ (solo verso la bozza) |
 | Gestire cataloghi, categorie, raccolte, libri | ❌ | ❌ | ✅ |
@@ -75,7 +76,7 @@ function canReadRecipe(actor, recipe, publication, entitlements, settings): Read
 | Middleware Next.js | Reindirizza al login chi non ha una sessione valida su `/atelier/*`. **Non è** il controllo di sicurezza principale |
 | Use case | `assertCan` obbligatorio. Una regola ESLint impedisce l'accesso diretto al DB da pagine e componenti |
 | Read model | Le pagine pubbliche leggono solo `publication_renditions`; il builder delle rendition non legge mai `recipe_notes` né le bozze |
-| Database | Vincoli e trigger (un solo OWNER, versioni immutabili, audit append-only). In una fase successiva: ruolo DB dedicato in sola lettura per il rendering pubblico, con permessi limitati alle tabelle del read model |
+| Database | Vincoli e trigger (un solo OWNER, versioni immutabili, approvazione e pubblicazione solo da OWNER, audit append-only). In una fase successiva: ruolo DB dedicato in sola lettura per il rendering pubblico, con permessi limitati alle tabelle del read model |
 | Media | File privati serviti solo tramite route autorizzata; URL non indovinabili |
 | Cache | Contenuti premium completi e pagine personali con `Cache-Control: private, no-store`; mai in ISR |
 

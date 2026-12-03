@@ -17,8 +17,9 @@ CREATE EXTENSION IF NOT EXISTS unaccent;
 -- -----------------------------------------------------------------------------
 
 CREATE TABLE locales (
-  code          text PRIMARY KEY CHECK (code ~ '^[a-z]{2}(-[A-Z]{2})?$'),
+  code          text PRIMARY KEY CHECK (code ~ '^[a-z]{2}$'),  -- lingua del contenuto e dell'URL: 'it', 'en'
   native_name   text NOT NULL,
+  default_format_locale text NOT NULL CHECK (default_format_locale ~ '^[a-z]{2}-[A-Z]{2}$'), -- formato predefinito: 'it-IT'
   is_enabled    boolean NOT NULL DEFAULT false,   -- attiva sul sito pubblico
   is_default    boolean NOT NULL DEFAULT false,
   search_config regconfig NOT NULL DEFAULT 'simple', -- configurazione full-text
@@ -50,6 +51,8 @@ CREATE TABLE users (
   preferred_locale       text REFERENCES locales(code),
   preferred_unit_system  text NOT NULL DEFAULT 'metric' CHECK (preferred_unit_system IN ('metric','us')),
   preferred_temp_unit    text NOT NULL DEFAULT 'C' CHECK (preferred_temp_unit IN ('C','F')),
+  format_locale          text CHECK (format_locale ~ '^[a-z]{2}-[A-Z]{2}$'), -- numeri e date; NULL = predefinito della lingua
+  timezone               text NOT NULL DEFAULT 'Europe/Rome',                 -- IANA, validato da trigger
   created_at             timestamptz NOT NULL DEFAULT now(),
   updated_at             timestamptz NOT NULL DEFAULT now(),
   suspended_at           timestamptz,
@@ -224,6 +227,19 @@ CREATE TABLE tag_translations (
   UNIQUE (locale, slug)
 );
 
+-- Difficoltà con definizione documentata e localizzata (doc 12 §B4).
+CREATE TABLE difficulty_levels (
+  code      text PRIMARY KEY CHECK (code IN ('BASIC','INTERMEDIATE','ADVANCED','PROFESSIONAL')),
+  position  smallint NOT NULL UNIQUE
+);
+CREATE TABLE difficulty_level_translations (
+  code        text NOT NULL REFERENCES difficulty_levels(code) ON DELETE CASCADE,
+  locale      text NOT NULL REFERENCES locales(code),
+  label       text NOT NULL,          -- 'Intermedia'
+  definition  text NOT NULL,          -- criteri verificabili, mostrati accanto all'etichetta
+  PRIMARY KEY (code, locale)
+);
+
 -- -----------------------------------------------------------------------------
 -- 4. Media
 -- -----------------------------------------------------------------------------
@@ -231,7 +247,7 @@ CREATE TABLE tag_translations (
 CREATE TABLE media_assets (
   id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   kind            text NOT NULL CHECK (kind IN ('photo','illustration','diagram','document')),
-  origin          text NOT NULL CHECK (origin IN ('upload','ai_generated','imported','system_rendered')),
+  origin          text NOT NULL CHECK (origin IN ('upload','ai_generated','imported','system_rendered','placeholder')),
   is_ai_generated boolean GENERATED ALWAYS AS (origin = 'ai_generated') STORED, -- etichetta non rimovibile
   status          text NOT NULL DEFAULT 'processing' CHECK (status IN ('processing','ready','failed','rejected')),
   storage_key     text NOT NULL UNIQUE,
@@ -241,10 +257,22 @@ CREATE TABLE media_assets (
   bytes           bigint,
   sha256          bytea NOT NULL,
   thumbhash       bytea,
-  credit          text,                             -- autore / fonte / licenza
+  author          text,                             -- fotografo / illustratore / fonte
+  license         text,                             -- 'proprietà', 'CC BY 4.0', ...
+  source_url      text,
+  content_language text REFERENCES locales(code),   -- solo se l'immagine contiene testo
   ai_job_id       uuid,                             -- FK aggiunta dopo ai_jobs
+  ai_provider     text,                             -- copiati dal job: restano anche se lo storico AI viene pulito
+  ai_model        text,
+  ai_prompt       text,
+  approval_status text NOT NULL DEFAULT 'pending' CHECK (approval_status IN ('pending','approved','rejected')),
+  approved_by     uuid REFERENCES users(id),
+  approved_at     timestamptz,
   created_by      uuid REFERENCES users(id),
-  created_at      timestamptz NOT NULL DEFAULT now()
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  CHECK (origin <> 'ai_generated' OR (ai_provider IS NOT NULL AND ai_model IS NOT NULL AND ai_prompt IS NOT NULL)),
+  CHECK (origin <> 'placeholder' OR approval_status <> 'approved'),  -- un segnaposto non è mai pubblicabile
+  CHECK ((approval_status = 'approved') = (approved_by IS NOT NULL AND approved_at IS NOT NULL))
 );
 CREATE TABLE media_asset_translations (
   asset_id  uuid NOT NULL REFERENCES media_assets(id) ON DELETE CASCADE,
@@ -272,8 +300,11 @@ ALTER TABLE categories ADD CONSTRAINT categories_cover_fk FOREIGN KEY (cover_ass
 CREATE TABLE recipes (
   id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   code              text NOT NULL UNIQUE,          -- 'ATL-0042', leggibile, stabile
-  workflow_status   text NOT NULL DEFAULT 'in_progress'
-                      CHECK (workflow_status IN ('in_progress','experimenting','ready','archived')),
+  -- Stato di lavoro (asse 1 di 3, vedi doc 12 §B1). APPROVED vive sulla versione,
+  -- PUBLISHED si ricava da publications.
+  work_status       text NOT NULL DEFAULT 'IDEA'
+                      CHECK (work_status IN ('IDEA','DRAFT','TESTING','REVIEW','ARCHIVED')),
+  is_demo           boolean NOT NULL DEFAULT false, -- contenuto dimostrativo: non pubblicabile (trigger)
   visibility        text NOT NULL DEFAULT 'private' CHECK (visibility IN ('private','public','premium')),
   category_id       uuid REFERENCES categories(id),
   source_locale     text NOT NULL DEFAULT 'it' REFERENCES locales(code), -- lingua in cui l'autore scrive
@@ -294,6 +325,13 @@ CREATE TABLE recipe_slugs (
   PRIMARY KEY (locale, slug)
 );
 CREATE UNIQUE INDEX recipe_slugs_one_current ON recipe_slugs (recipe_id, locale) WHERE is_current;
+
+-- Categorie secondarie (la primaria è recipes.category_id).
+CREATE TABLE recipe_categories (
+  recipe_id   uuid NOT NULL REFERENCES recipes(id) ON DELETE CASCADE,
+  category_id uuid NOT NULL REFERENCES categories(id),
+  PRIMARY KEY (recipe_id, category_id)
+);
 
 CREATE TABLE recipe_tags (
   recipe_id uuid NOT NULL REFERENCES recipes(id) ON DELETE CASCADE,
@@ -325,7 +363,7 @@ CREATE TABLE recipe_versions (
   change_reason        text,                        -- motivazione fornita dall'autore
   change_summary       jsonb,                       -- diff calcolato al commit (per lo storico)
   -- metadati tecnici
-  difficulty           smallint CHECK (difficulty BETWEEN 1 AND 5),
+  difficulty           text REFERENCES difficulty_levels(code),
   prep_minutes         integer CHECK (prep_minutes >= 0),
   cook_minutes         integer CHECK (cook_minutes >= 0),
   rest_minutes         integer CHECK (rest_minutes >= 0),
@@ -358,6 +396,7 @@ CREATE TABLE recipe_version_translations (
   title             text NOT NULL,
   subtitle          text,
   intro             jsonb,         -- testo ricco (schema ProseMirror ristretto)
+  description       jsonb,         -- descrizione estesa
   storage_notes     jsonb,         -- conservazione
   technical_notes   jsonb,
   variants          jsonb,
@@ -409,6 +448,7 @@ CREATE TABLE preparation_items (
   unit_code             text REFERENCES units(code),
   to_taste              boolean NOT NULL DEFAULT false,       -- "q.b."
   is_optional           boolean NOT NULL DEFAULT false,
+  temperature_c         numeric(5,1),                         -- temperatura d'uso dell'ingrediente (es. burro a 18 °C)
   precision_override    text CHECK (precision_override IN ('standard','sensitive','micro')),
   provenance            text NOT NULL DEFAULT 'author' CHECK (provenance IN ('author','source','ai')),
   edited_by_owner       boolean NOT NULL DEFAULT false,       -- modificato a mano dopo import/AI
@@ -421,7 +461,8 @@ CREATE TABLE preparation_items (
 CREATE TABLE preparation_item_translations (
   item_id    uuid NOT NULL REFERENCES preparation_items(id) ON DELETE CASCADE,
   locale     text NOT NULL REFERENCES locales(code),
-  note       text,                                  -- "a temperatura ambiente", "in pomata"
+  form       text,                                  -- forma/stato: "fuso", "in pomata", "a cubetti"
+  note       text,                                  -- nota libera
   PRIMARY KEY (item_id, locale)
 );
 
@@ -461,6 +502,31 @@ CREATE TABLE step_item_refs (
   fraction       numeric(5,4) CHECK (fraction > 0 AND fraction <= 1), -- "metà del latte" = 0.5
   PRIMARY KEY (step_id, item_stable_key)
 );
+
+-- Fonti e attribuzioni della versione (mostrate nei crediti).
+CREATE TABLE recipe_version_sources (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  version_id  uuid NOT NULL REFERENCES recipe_versions(id) ON DELETE CASCADE,
+  position    smallint NOT NULL DEFAULT 0,
+  kind        text NOT NULL CHECK (kind IN ('book','website','person','course','other')),
+  title       text NOT NULL,
+  author      text,
+  url         text,
+  note        text
+);
+
+-- B1: approvazione di una versione committed, solo dall'OWNER. Revocabile, mai cancellata.
+CREATE TABLE recipe_version_approvals (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  version_id  uuid NOT NULL REFERENCES recipe_versions(id) ON DELETE CASCADE,
+  approved_by uuid NOT NULL REFERENCES users(id),
+  approved_at timestamptz NOT NULL DEFAULT now(),
+  note        text,
+  revoked_at  timestamptz,
+  revoked_by  uuid REFERENCES users(id),
+  CHECK ((revoked_at IS NULL) = (revoked_by IS NULL))
+);
+CREATE UNIQUE INDEX recipe_version_approvals_active ON recipe_version_approvals (version_id) WHERE revoked_at IS NULL;
 
 -- Strati del dolce: alimentano il diagramma di sezione e l'esploso.
 CREATE TABLE recipe_layers (
@@ -852,8 +918,11 @@ CREATE TRIGGER audit_logs_append_only BEFORE UPDATE OR DELETE ON audit_logs
 -- (a2) L'origine di un media non cambia: l'etichetta "generata con AI" è permanente.
 CREATE FUNCTION guard_media_origin() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
-  IF NEW.origin IS DISTINCT FROM OLD.origin THEN
-    RAISE EXCEPTION 'media origin is immutable' USING ERRCODE = 'integrity_constraint_violation';
+  IF NEW.origin IS DISTINCT FROM OLD.origin
+     OR NEW.ai_provider IS DISTINCT FROM OLD.ai_provider
+     OR NEW.ai_model    IS DISTINCT FROM OLD.ai_model
+     OR NEW.ai_prompt   IS DISTINCT FROM OLD.ai_prompt THEN
+    RAISE EXCEPTION 'media origin and AI provenance are immutable' USING ERRCODE = 'integrity_constraint_violation';
   END IF;
   RETURN NEW;
 END $$;
@@ -885,7 +954,8 @@ DECLARE v_state text;
 BEGIN
   CASE p_table
     WHEN 'recipe_preparations', 'recipe_layers', 'recipe_images', 'recipe_illustrations',
-         'recipe_technical_diagrams', 'recipe_version_translations', 'recipe_scaling_parameters' THEN
+         'recipe_technical_diagrams', 'recipe_version_translations', 'recipe_scaling_parameters',
+         'recipe_version_sources' THEN
       SELECT state INTO v_state FROM recipe_versions WHERE id = (p_row->>'version_id')::uuid;
     WHEN 'preparation_items', 'recipe_steps', 'recipe_preparation_translations' THEN
       SELECT v.state INTO v_state FROM recipe_preparations p JOIN recipe_versions v ON v.id = p.version_id
@@ -923,9 +993,103 @@ BEGIN
     'recipe_scaling_parameters','recipe_version_translations','recipe_preparations',
     'recipe_preparation_translations','preparation_items','preparation_item_translations',
     'recipe_steps','recipe_step_translations','step_item_refs','recipe_layers',
-    'recipe_images','recipe_illustrations','recipe_technical_diagrams']
+    'recipe_images','recipe_illustrations','recipe_technical_diagrams','recipe_version_sources']
   LOOP
     EXECUTE format('CREATE TRIGGER %I BEFORE INSERT OR UPDATE OR DELETE ON %I
                     FOR EACH ROW EXECUTE FUNCTION guard_version_child()', t || '_guard', t);
   END LOOP;
 END $$;
+
+-- (d) Fuso orario valido (IANA).
+CREATE FUNCTION guard_user_timezone() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM now() AT TIME ZONE NEW.timezone;   -- solleva un errore se il fuso non esiste
+  RETURN NEW;
+END $$;
+CREATE TRIGGER users_timezone_guard BEFORE INSERT OR UPDATE OF timezone ON users
+  FOR EACH ROW EXECUTE FUNCTION guard_user_timezone();
+
+-- (e) Approvazioni (B1): solo l'OWNER, solo versioni committed; l'unica modifica
+--     ammessa è la revoca, impossibile mentre la versione è pubblicata.
+CREATE FUNCTION guard_version_approval() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP = 'DELETE' THEN
+    IF current_setting('atelier.allow_purge', true) IS DISTINCT FROM 'on' THEN
+      RAISE EXCEPTION 'approvals are never deleted, revoke instead' USING ERRCODE = 'integrity_constraint_violation';
+    END IF;
+    RETURN OLD;
+  END IF;
+  IF TG_OP = 'INSERT' THEN
+    IF (SELECT state FROM recipe_versions WHERE id = NEW.version_id) IS DISTINCT FROM 'committed' THEN
+      RAISE EXCEPTION 'only a committed version can be approved' USING ERRCODE = 'integrity_constraint_violation';
+    END IF;
+    IF (SELECT role_code FROM users WHERE id = NEW.approved_by) IS DISTINCT FROM 'OWNER' THEN
+      RAISE EXCEPTION 'only the OWNER approves' USING ERRCODE = 'insufficient_privilege';
+    END IF;
+    RETURN NEW;
+  END IF;
+  IF OLD.revoked_at IS NOT NULL
+     OR (to_jsonb(NEW) - 'revoked_at' - 'revoked_by') IS DISTINCT FROM (to_jsonb(OLD) - 'revoked_at' - 'revoked_by') THEN
+    RAISE EXCEPTION 'an approval can only be revoked once' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  IF (SELECT role_code FROM users WHERE id = NEW.revoked_by) IS DISTINCT FROM 'OWNER' THEN
+    RAISE EXCEPTION 'only the OWNER revokes' USING ERRCODE = 'insufficient_privilege';
+  END IF;
+  IF EXISTS (SELECT 1 FROM publications WHERE version_id = OLD.version_id AND is_current) THEN
+    RAISE EXCEPTION 'withdraw the publication before revoking its approval' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER recipe_version_approvals_guard BEFORE INSERT OR UPDATE OR DELETE ON recipe_version_approvals
+  FOR EACH ROW EXECUTE FUNCTION guard_version_approval();
+
+-- (f) Pubblicazione (B1, B5, C1): la versione appartiene alla ricetta ed è approvata,
+--     la ricetta non è dimostrativa né nel cestino, pubblica solo l'OWNER e ogni media
+--     usato dalla versione è approvato. Ricetta e versione di una pubblicazione non cambiano.
+CREATE FUNCTION guard_publication() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE r recipes%ROWTYPE;
+BEGIN
+  IF TG_OP = 'UPDATE' THEN
+    IF NEW.recipe_id IS DISTINCT FROM OLD.recipe_id OR NEW.version_id IS DISTINCT FROM OLD.version_id THEN
+      RAISE EXCEPTION 'publication target is immutable' USING ERRCODE = 'integrity_constraint_violation';
+    END IF;
+    RETURN NEW;
+  END IF;
+  SELECT * INTO r FROM recipes WHERE id = NEW.recipe_id;
+  IF r.is_demo THEN
+    RAISE EXCEPTION 'demo recipes cannot be published' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  IF r.deleted_at IS NOT NULL THEN
+    RAISE EXCEPTION 'recipe is in the trash' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM recipe_versions WHERE id = NEW.version_id AND recipe_id = NEW.recipe_id) THEN
+    RAISE EXCEPTION 'version does not belong to recipe' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM recipe_version_approvals WHERE version_id = NEW.version_id AND revoked_at IS NULL) THEN
+    RAISE EXCEPTION 'only an approved version can be published' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  IF (SELECT role_code FROM users WHERE id = NEW.published_by) IS DISTINCT FROM 'OWNER' THEN
+    RAISE EXCEPTION 'only the OWNER publishes' USING ERRCODE = 'insufficient_privilege';
+  END IF;
+  IF EXISTS (
+    SELECT 1 FROM media_assets m WHERE m.approval_status <> 'approved' AND m.id IN (
+      SELECT asset_id FROM recipe_images WHERE version_id = NEW.version_id
+      UNION SELECT asset_id FROM recipe_illustrations WHERE version_id = NEW.version_id
+      UNION SELECT asset_id FROM recipe_technical_diagrams WHERE version_id = NEW.version_id AND asset_id IS NOT NULL)) THEN
+    RAISE EXCEPTION 'every media of the version must be approved' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER publications_guard BEFORE INSERT OR UPDATE ON publications
+  FOR EACH ROW EXECUTE FUNCTION guard_publication();
+
+-- (g) Una ricetta pubblicata non può diventare dimostrativa.
+CREATE FUNCTION guard_recipe_demo() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.is_demo AND NOT OLD.is_demo AND EXISTS (SELECT 1 FROM publications WHERE recipe_id = NEW.id AND is_current) THEN
+    RAISE EXCEPTION 'withdraw the publication before marking the recipe as demo' USING ERRCODE = 'integrity_constraint_violation';
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER recipes_demo_guard BEFORE UPDATE OF is_demo ON recipes
+  FOR EACH ROW EXECUTE FUNCTION guard_recipe_demo();

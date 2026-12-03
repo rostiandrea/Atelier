@@ -1,6 +1,6 @@
 # 06 · Mappa delle pagine
 
-> Stato: **proposta per revisione** · Fase 1 · I percorsi sono mostrati in italiano; quelli inglesi sono in [05-multilingua](05-multilingua.md) §2.
+> Stato: **proposta per revisione** · Fase 1 · aggiornato con il [doc 12](12-allineamento-reference.md) · I percorsi sono mostrati in italiano; quelli inglesi sono in [05-multilingua](05-multilingua.md) §2.
 
 ## 1. Sito pubblico
 
@@ -61,9 +61,21 @@ flowchart TD
   D --> SYS["/atelier/sistema · job · audit · backup"]
 ```
 
+**Navigazione dello studio** (decisione B6). Voci principali, dai wireframe del Reference Pack: **Panoramica · Ricette · Importazioni · Raccolte · Pubblicazioni · Impostazioni**, più **Archivio tecnico**.
+
+| Voce | Contiene | Da |
+|---|---|---|
+| Panoramica | Dashboard | F2 |
+| Ricette | Archivio, editor, versioni | F2 |
+| Importazioni | Testo, immagine, URL. La voce compare solo quando la funzione esiste | F3 |
+| Raccolte | Raccolte e slot editoriali della home | F2 |
+| Pubblicazioni | Ricette online, ritiri; libri dalla F4 | F2 (libri F4) |
+| Archivio tecnico | Ingredienti, stampi, unità, categorie, tag, allergeni, livelli di difficoltà | F2 |
+| Impostazioni | Lingue, provider AI, utenti, arrotondamenti, accesso anonimo, sistema (job, audit, backup) | F2 |
+
 | Pagina | Contenuti principali |
 |---|---|
-| **Dashboard** | Colonne di stato (in lavorazione · in sperimentazione · pronte · pubblicate · archiviate) con conteggi; «riprendi da dove eri»; ricette con modifiche non pubblicate; problemi QA aperti; ultime note di laboratorio; job AI in corso |
+| **Dashboard** | Quattro contatori (decisione B2): in lavorazione (Idea + Bozza) · in sperimentazione · da revisionare (In revisione + approvate non pubblicate) · pubblicate. Attività recenti; checklist di pubblicazione della ricetta in revisione; «riprendi da dove eri»; problemi QA aperti; ultime note di laboratorio; job AI in corso |
 | **Archivio** | Tabella densa con ricerca, filtri (stato, categoria, visibilità, lingua, QA), ordinamento, azioni multiple (archivia, cambia categoria) |
 | **Editor** | Intestazione fissa con titolo, stato, versione corrente («Bozza basata su v4 · salvata 12 s fa»), azioni (Salva versione, Anteprima, Pubblica). Schede: vedi sotto |
 | ↳ Contenuto | Titolo, sottotitolo, introduzione, categoria, tag, tempi, difficoltà, resa, stampo, conservazione, varianti, errori da evitare, correlate |
@@ -73,13 +85,28 @@ flowchart TD
 | ↳ Laboratorio | Diario delle prove: note tipizzate, data, esito, versione di riferimento |
 | ↳ Versioni | Timeline con motivazioni; confronto tra due versioni; ripristino |
 | ↳ Qualità | Esito del QA raggruppato per gravità, con link al punto da correggere |
-| ↳ Pubblicazione | Visibilità, lingue pubblicabili, versione da pubblicare, checklist editoriale, conferma esplicita; ritiro |
+| ↳ Pubblicazione | Approvazione della versione (B1), visibilità, lingue pubblicabili, checklist editoriale (`PublicationChecklist`: QA, media approvati, ricetta non dimostrativa), conferma esplicita; ritiro |
 | **Importa** | Sorgente (testo, foto, URL) → anteprima strutturata con campi mancanti e parti illeggibili evidenziati → «Crea bozza» |
 | **Catalogo** | Ingredienti (nomi per lingua, densità, classe di precisione, allergeni, prezzi, gelificanti), stampi dell'inventario personale, categorie, tag |
 | **Impostazioni** | Provider AI e test di connessione, profili di arrotondamento, formula Bloom, lingue attive, accesso anonimo, dati dell'autore |
 | **Sistema** | Coda dei job, errori recenti, audit log filtrabile, stato dell'ultimo backup, spazio media |
 
 ## 3. Struttura della pagina ricetta
+
+Ordine delle sezioni, dal Reference Pack (`EDITORIAL_SYSTEM.md`):
+
+1. fotografia principale, categoria, titolo, introduzione;
+2. riga dei metadati (difficoltà con la sua definizione, tempi, resa, stampo): **un dato assente non compare**;
+3. navigazione interna Ingredienti · Procedimento · Note;
+4. modulo quantità e stampo (`YieldScaler`, `MoldScaler`, `UnitPreference`);
+5. ingredienti raggruppati per preparazione (`IngredientChecklist`);
+6. procedimento numerato con media contestuali;
+7. diagramma di sezione o montaggio, se disponibile;
+8. conservazione, allergeni, note e varianti;
+9. ricette correlate;
+10. crediti, fonti e indicazione dei media AI.
+
+Il pulsante Preferiti compare solo a chi ha fatto l'accesso (decisione A9); gli altri vedono «Accedi per salvare». Schema indicativo su desktop (versione grafica in [`mockups/atelier-reference-ui.html`](mockups/atelier-reference-ui.html)):
 
 ```
 ┌───────────────────────────────────────────────────────────────┐

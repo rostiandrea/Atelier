@@ -1,91 +1,70 @@
 # 07 · Direzione artistica e design system
 
-> Stato: **proposta per revisione** · Fase 1 · Mockup interattivo: [`mockups/atelier-mockup.html`](mockups/atelier-mockup.html)
+> Stato: **proposta per revisione** · Fase 1 · aggiornato a dicembre 2026 con il Reference Pack ([doc 12](12-allineamento-reference.md)) e la revisione grafica ispirata a Cédric Grolet e Atelier Damiano Carrara · Schermate: [`mockups/atelier-reference-ui.html`](mockups/atelier-reference-ui.html)
 
 ## 1. Principi
 
-1. **La pagina come un libro.** Gerarchia tipografica, margini generosi, testo su una colonna di lettura comoda (60–70 caratteri). Il bianco è un materiale, non spazio vuoto.
-2. **Il contenuto decide la forma.** Niente griglie di card tutte uguali: la homepage alterna composizioni (fotografia a piena pagina, coppie asimmetriche, elenchi tipografici); la pagina ricetta ha la struttura di una doppia pagina di un libro di pasticceria.
-3. **Precisione visibile.** Numeri allineati (cifre tabellari), unità discrete, temperature e tempi riconoscibili a colpo d'occhio. La tecnica si vede nell'impaginazione.
-4. **Quiete.** Colori desaturati, pochi accenti, animazioni brevi che servono a orientarsi. Nessun gradiente decorativo, nessuna ombra pesante.
-5. **Due registri, una sola voce.** Il pubblico è immersivo e fotografico; l'area privata è densa e funzionale, con gli stessi caratteri, colori e dettagli.
+1. **La vetrina di un laboratorio.** Carta chiara, molta aria, il prodotto al centro. La fotografia è l'unico elemento ricco della pagina; tutto il resto è tipografia e filetti.
+2. **Niente immagini finte.** Finché non esistono fotografie reali, i riquadri restano segnaposto dichiarati con l'indicazione di regia (soggetto, inquadratura, luce). Nessuna illustrazione che imita un dolce: si nota subito che è generata.
+3. **Precisione visibile.** Cifre allineate, unità discrete, tempi e temperature riconoscibili a colpo d'occhio.
+4. **Quiete.** Colori chiari e caldi, un solo colore d'azione, animazioni brevi. Niente ombre, niente angoli arrotondati, niente card con bordo spesso.
+5. **Due registri, una sola voce.** Il pubblico è editoriale e fotografico; lo studio è denso e funzionale, con gli stessi caratteri e colori, sempre su fondo chiaro.
+
+### Cosa viene dai riferimenti
+
+| Elemento | Da | Come lo usa Atelier |
+|---|---|---|
+| Logotipo centrato, navigazione divisa ai due lati, voci in maiuscolo piccolo spaziato | Cédric Grolet | Header pubblico |
+| Fondo caldo chiaro, griglie di foto ad angoli vivi con didascalia centrata sotto | Cédric Grolet | Selezione in home, libreria |
+| Titoli di sezione in maiuscolo serif, colore prugna, testo leggero | Atelier Damiano Carrara | Titoli di sezione |
+| Monogramma tipografico gigante su fondo chiaro | Atelier Damiano Carrara | Apertura della home: «A» in rosa cipria |
+| Pulsanti rettangolari, pieni o a filo, maiuscolo spaziato | entrambi | Tutte le azioni |
+
+Nessun elemento è copiato: non usiamo i loro caratteri (Akkurat, Majesty), i loro testi o le loro immagini.
 
 ## 2. Palette
 
-Contrasti calcolati secondo WCAG 2.x sullo sfondo avorio `#F6F0E4`.
+Dal Reference Pack, con una correzione di contrasto. Contrasti WCAG 2.2 su Warm White `#FFFEFB` e sulla fascia `#F5F0EA`.
 
-| Token | Hex | Uso | Contrasto su avorio |
-|---|---|---|---|
-| `paper` | `#FBF8F2` | Bianco caldo: superfici, pagine | — |
-| `ivory` | `#F6F0E4` | Sfondo principale | — |
-| `cream` | `#EDE3D1` | Superfici secondarie, campiture | — |
-| `sand` | `#DCCFB8` | Filetti, bordi, separatori | decorativo |
-| `champagne` | `#CDB48A` | Dettagli, filetti preziosi | 1,8 · **solo decorativo** |
-| `gold` | `#A88A4F` | Ornamenti, numerali grandi | 2,9 · solo testo ≥ 24 px o decorazione |
-| `gold-text` | `#7D6230` | Oro per testo piccolo (etichette) | 5,1 ✅ |
-| `ink` | `#241E1A` | Testo principale | 14,5 ✅ |
-| `taupe-700` | `#5A5148` | Testo secondario | 6,8 ✅ |
-| `taupe-600` | `#6B6155` | Didascalie, metadati | 5,3 ✅ |
-| `taupe-500` | `#857A6D` | Solo testo grande o icone | 3,7 · solo ≥ 24 px |
-| `bordeaux` | `#7A2335` | Accento primario: azioni, link, stato attivo | 8,7 ✅ |
-| `bordeaux-deep` | `#5E1A29` | Hover / pressione | — |
-| `plum` | `#4B2C40` | Accento secondario: sezioni tecniche, area privata | 10,7 ✅ |
-| `sage` | `#4F6349` | Successo, «pronta» | 5,8 ✅ |
-| `ochre` | `#8A5E16` | Avvertimento | 5,0 ✅ |
-| `rust` | `#9A3324` | Errore bloccante | 6,4 ✅ |
+| Token | Hex | Uso | Su Warm White | Su fascia |
+|---|---|---|---:|---:|
+| `bg` (Warm White) | `#FFFEFB` | Fondo principale | — | — |
+| `band` | `#F5F0EA` | Fasce alternate, barra laterale dello studio | — | — |
+| `ink` | `#2B2421` | Testo principale | 15,1 | 13,5 |
+| `soft` | `#5A504A` | Testo secondario, didascalie | 7,8 | 6,9 |
+| `grey` | `#736A63` | Testo terziario (briciole, etichette) | 5,2 | 4,6 |
+| `plum` | `#633B4B` | Titoli, link, azioni (unico colore d'azione) | 9,2 | 8,2 |
+| `bordeaux` | `#783F4B` | Accento editoriale, raro | 8,0 | 7,1 |
+| `rose` | `#EBD9DA` | Monogramma, campiture | decorativo | — |
+| `champagne` | `#C5AD83` | Dettagli, indicatori di stato | decorativo | — |
+| `sage` | `#A4A995` | Indicatori di stato | decorativo | — |
+| `line` | `#E7E0D6` | Filetti | — | — |
 
-**Tema scuro** (modalità preparazione notturna e opzione dell'area privata): sfondo `#16120F`, superficie `#201A16`, testo `#F1E9DC` (15,5:1), testo secondario `#B5A898` (8,0:1), accento `#D08A98` (6,9:1), champagne `#D9C29A`.
+Testo bianco su Plum: 9,2. Il Warm Grey `#827A72` del pack non raggiunge 4,5 sul testo normale: è sostituito da `grey` `#736A63`.
 
-Regola: il bordeaux è l'**unico** colore d'azione. Oro e champagne non indicano mai qualcosa di cliccabile.
+**Tema scuro**: stessa struttura (fondo `#1D1917`, testo `#EFE9E1`, prugna chiaro `#E0B9C8` per le azioni). È una variante per la sera e il laboratorio, non l'aspetto principale.
 
 ## 3. Tipografia
 
-Due direzioni da scegliere (il mockup permette di confrontarle dal vivo). Tutti i caratteri sono **open source (OFL)**: utilizzabili su web e nei PDF di stampa senza costi di licenza.
+Due famiglie, come chiede il pack (decisione A2):
 
-| Ruolo | Proposta A · «Classica» (consigliata) | Proposta B · «Contemporanea» |
+| Ruolo | Carattere | Uso |
 |---|---|---|
-| Titoli (display) | **Bodoni Moda**: didone ad alto contrasto, evoca la tradizione editoriale francese | **Fraunces** (assi ottici, `SOFT 0`): serif morbido e contemporaneo |
-| Testo editoriale | **Newsreader**: serif con assi ottici, molto leggibile a 17–19 px | **Source Serif 4** |
-| Interfaccia e numeri | **Inter**: cifre tabellari, ottimo a piccole dimensioni, sobrio come SF | **Instrument Sans** |
+| Titoli | **Cormorant Garamond** 400/500 (OFL) | Titolo ricetta 56–92 px; titoli di sezione 30–40 px, in maiuscolo con spaziatura 0,06 em; numeri dei passaggi |
+| Testo e interfaccia | **Inter** 300/400/500 (OFL) | Testo 16–18 px; etichette, navigazione e didascalie 11–12 px in maiuscolo con spaziatura 0,14–0,16 em |
 
-*Evoluzione possibile:* font commerciali con licenza web e print (es. Canela, GT Super, Söhne). Il sistema usa variabili per i caratteri, quindi la sostituzione non richiede modifiche ai componenti.
-
-Scala (desktop → mobile):
-
-| Token | Carattere | Dimensione / interlinea | Uso |
-|---|---|---|---|
-| `display-xl` | display | 96/0,95 → 52 | Titolo hero home |
-| `display-l` | display | 72/1,0 → 44 | Titolo ricetta |
-| `h1` | display | 48/1,05 → 34 | Titoli di sezione |
-| `h2` | display | 32/1,15 → 26 | Preparazioni |
-| `h3` | text, corsivo | 22/1,3 | Sottotitoli |
-| `lead` | text | 22/1,5 → 19 | Introduzioni |
-| `body` | text | 18/1,65 → 17 | Testo editoriale, passaggi |
-| `ui` | sans | 15/1,4 | Interfaccia |
-| `qty` | sans, cifre tabellari, 600 | 16/1,4 | Quantità |
-| `eyebrow` | sans, maiuscoletto, spaziatura 0,14em | 12/1,2 | Etichette, categorie |
-| `cook` | sans | 28/1,35 | Testo in modalità preparazione |
-
-Dettagli: legature e crenatura attive; cifre in stile antico nel testo e tabellari nelle quantità; virgolette «caporali» in italiano; corsivo per nomi di preparazioni francesi.
+Le quantità usano cifre tabellari e allineate (`lining-nums tabular-nums`): Cormorant ha cifre «da testo» che nei numeri tecnici si leggono male.
 
 ## 4. Spazio, griglia, forma
 
-- Unità di base 4 px. Scala: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 192.
-- Griglia a 12 colonne, larghezza massima 1440 px, gutter 24 px; margini 64 (desktop) · 40 (tablet) · 20 (mobile).
-- Punti di rottura: 480 · 768 · 1024 (iPad orizzontale: layout a due colonne per la modalità preparazione) · 1280 · 1440.
-- Angoli quasi vivi (`radius` 2 px); pillole solo per chip e filtri. Nessuna card con ombra: la separazione si ottiene con filetti di 1 px `sand`, campiture `cream` e spazio.
-- Fotografie senza bordo, rapporti ricorrenti: 4:5 (ritratto prodotto), 3:2 (ambiente), 1:1 (dettaglio), 21:9 (hero).
+- Contenuto max 1280 px, lettura max 760 px, margini 64 px (desktop) e 20 px (mobile), sezioni distanziate di 72–104 px (pack).
+- **Angoli vivi ovunque** (raggio 0), anche su pulsanti e campi. È una deviazione dai raggi 12/8 px del pack, decisa con la revisione grafica: gli angoli arrotondati davano l'aspetto di un'applicazione generica.
+- Nessuna ombra, nessuna card con bordo: separazione con filetti da 1 px, fasce di colore e spazio. Un filetto scuro (`ink`) apre i blocchi importanti (ingredienti, procedimento, tabelle dello studio).
+- Fotografie senza bordo: 4:5 (ritratto prodotto, griglie), 4:3 (mobile), 16:9 (passaggi).
 
 ## 5. Movimento
 
-| Token | Durata | Uso |
-|---|---|---|
-| `instant` | 120 ms | Stati di hover, toggle |
-| `swift` | 240 ms | Pannelli, menu, cambio quantità |
-| `calm` | 480 ms | Transizioni di pagina |
-| `reveal` | 900 ms | Comparsa delle fotografie (dissolvenza + scala da 1,03 a 1) |
-
-Curva: `cubic-bezier(.2,.7,.1,1)`. Quando le quantità cambiano, i numeri scorrono brevemente (rolling digits) per mostrare *cosa* è cambiato. Con `prefers-reduced-motion` tutto si riduce a dissolvenze di 120 ms.
+Dal pack: 140 ms (hover), 220 ms (pannelli, quantità), 360 ms (pagine e barre di avanzamento), curva `cubic-bezier(0.2, 0.7, 0.2, 1)`. Quando una quantità cambia si colora brevemente di prugna. Con `prefers-reduced-motion` le transizioni si disattivano.
 
 ## 6. Iconografia
 
@@ -96,13 +75,15 @@ Tratto lineare 1,5 px su griglia 24 px, terminali arrotondati. Base **Lucide** (
 Vale per le foto caricate e, soprattutto, come **preset di regia** per la generazione AI (vedi [09-ai-integrazione](09-ai-integrazione.md)):
 
 - Luce naturale laterale da finestra, morbida, ombre presenti ma aperte.
-- Fondi: lino grezzo, pietra chiara, ceramica avorio, legno chiaro. Nessuno sfondo bianco puro.
+- Fondi chiari: lino grezzo, pietra chiara, ceramica avorio, carta. Il dolce è l'unico punto scuro o saturo dell'inquadratura.
 - Angolazioni: 30–45° per i dolci interi, zenitale per le preparazioni, macro per sezioni e texture.
 - Profondità di campo ridotta, il prodotto è l'unico punto saturo dell'inquadratura.
 - Pochi oggetti di scena, coerenti con la palette (argento opaco, lino, carta forno).
 - Grading coerente: bianchi caldi, neri non chiusi, saturazione contenuta.
 
 ## 8. Componenti principali
+
+Nomi allineati al Component Guide del pack (A8): `EditorialHero`, `RecipeFeature`, `CollectionMosaic`, `RecipeMeta`, `PreparationSection`, `TechnicalDiagram`, `RelatedRecipes`, `YieldScaler`, `MoldScaler`, `UnitPreference`, `IngredientChecklist`, `CookingMode`, `FavoriteButton`, `RecipeStatusBoard`, `RecipeEditor`, `ImportReview`, `VersionCompare`, `LabNotebook`, `PublicationChecklist`. Elenco completo:
 
 **Pubblico**: `Masthead`, `HeroEditorial` (varianti: piena pagina, divisa, ritratto), `RecipeOfTheMoment`, `EditorialRow` (composizioni asimmetriche), `CategoryIndex` (indice tipografico, non icone), `CollectionShelf`, `RecipeHeader`, `MetaStrip` (tempi, difficoltà, resa, stampo), `ScaleControl` (porzioni · stampo · unità · precisione), `IngredientTable` per preparazione con percentuali opzionali, `StepList` con quantità vive nel testo, `TechnicalAside` (note, avvertenze, errori da evitare), `LayerDiagram` (sezione SVG), `AllergenBadge`, `CookMode` (step, timer, checklist), `Colophon`.
 
@@ -112,7 +93,7 @@ Tutti i componenti hanno: stati (default, hover, focus visibile, attivo, disabil
 
 ## 9. Accessibilità
 
-- Contrasti come da tabella; focus visibile sempre (anello bordeaux da 2 px con 2 px di spazio).
+- Contrasti come da tabella; focus visibile sempre (filetto prugna da 1 px con 3 px di spazio).
 - Navigazione completa da tastiera, anche nell'editor.
 - Testi alternativi obbligatori per le immagini pubblicate (controllo QA); le immagini AI dichiarano la loro natura nella didascalia.
 - Modalità preparazione: target ≥ 56 px, testo ≥ 24 px, gesti di scorrimento con alternativa a pulsanti, nessuna informazione affidata solo al colore.
